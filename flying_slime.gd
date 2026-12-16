@@ -11,6 +11,10 @@ extends CharacterBody2D
 @export var player: Node2D
 var is_chasing: bool = false
 var float_timer: float = 0
+var start_position: Vector2
+
+func _ready() -> void:
+	start_position = global_position
 	
 func _physics_process(delta: float) -> void:
 	
@@ -37,9 +41,7 @@ func _physics_process(delta: float) -> void:
 			direction = Vector2(0, -1.2)  # This is where if the slimee gets stuck between a wall, MOVES UP
 		elif ray_cast_2_left.is_colliding() or ray_cast_2_right.is_colliding():
 			direction.y = -1.5   # IF condition for the thing above, either right or left
- 
- # singlural conditions up down left right
-
+# singlural conditions up down left right
 		elif ray_cast_2_up.is_colliding():
 			direction.y = 0.8
 			direction.x = 1.2 if player.global_position.x > global_position.x else -1.2
@@ -49,11 +51,38 @@ func _physics_process(delta: float) -> void:
 		var target_velocity = direction * speed
 		velocity = velocity.lerp(target_velocity, 8.0 * delta)
 		
-	else:
-		float_timer += delta
-		velocity = Vector2(0, sin(float_timer * 3.0) * 20)
 		
+		# SO this is the thing what makes it go back to original position if the player is like reallly far away
+		# Its the same raycast code pasted again so that the chasing would stop even if it went back
+				
+	else:
+		var dist_to_home = global_position.distance_to(start_position)
+
+		if dist_to_home > 10.0:
+			var direction = global_position.direction_to(start_position)
+
+			if ray_cast_2_right.is_colliding() and ray_cast_2_up.is_colliding():
+				direction = Vector2(-0.8, 1.2)
+			elif ray_cast_2_left.is_colliding() and ray_cast_2_up.is_colliding():
+				direction = Vector2(0.8, 1.2)
+			elif ray_cast_2_right.is_colliding() and ray_cast_2_down.is_colliding():
+				direction = Vector2(-0.5, -1.2)
+			elif ray_cast_2_left.is_colliding() and ray_cast_2_down.is_colliding():
+				direction = Vector2(0.5, -1.2)
+			elif ray_cast_2_right.is_colliding() and ray_cast_2_left.is_colliding():
+				direction = Vector2(0, -1.2)
+			elif ray_cast_2_left.is_colliding() or ray_cast_2_right.is_colliding():
+				direction.y = -1.5
+			elif ray_cast_2_up.is_colliding():
+				direction.y = 0.8
+				direction.x = 1.2 if start_position.x > global_position.x else -1.2
+			elif ray_cast_2_down.is_colliding():
+				direction.y = -1.0
+
+			velocity = velocity.lerp(direction * speed, 8.0 * delta)
+		else:
+			float_timer += delta
+			var hover = Vector2(0, sin(float_timer * 3.0) * 15.0)
+			velocity = velocity.lerp(hover, 8.0 * delta)
+	
 	move_and_slide()
-	
-	
-			
