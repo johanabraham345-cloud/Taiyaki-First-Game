@@ -1,8 +1,22 @@
 extends Node2D
 
 const BULLET = preload("res://scenes/bullet.tscn")
+const maxBulletCount = 4
 @onready var muzzle: Marker2D = $Marker2D
+@onready var bullet_ammo_display: HBoxContainer = $CanvasLayer/BulletAmmoDisplay
 
+var canShoot = true
+var bulletCount = maxBulletCount
+var ammocount = 16
+var fire_cooldown: float = 0.5
+@export var reload_time: float = 2
+var is_reloading: bool = false
+
+func _ready() -> void:
+	bullet_ammo_display.refresh_bullets(bulletCount)
+	bullet_ammo_display.refresh_ammo_count(ammocount)
+	print("gun script is runnnin")
+	
 func _process(delta: float) -> void:
 	look_at(get_global_mouse_position())
 	
@@ -12,9 +26,50 @@ func _process(delta: float) -> void:
 	else:
 		scale.y = 1	  	
 
-	if Input.is_action_just_pressed("shoot"):
-		var bullet_instance = BULLET.instantiate()
-		get_tree().root.add_child(bullet_instance)
-		bullet_instance.global_position = muzzle.global_position
-		bullet_instance.rotation = rotation
- 		
+	#if Input.is_action_just_pressed("shoot") && canShoot:
+		#if bulletCount > 0:
+		#var bullet_instance = BULLET.instantiate()
+		#get_tree().root.add_child(bullet_instance)
+		#bullet_instance.global_position = muzzle.global_position
+		#bullet_instance.rotation = rotation
+			#shoot()
+		if Input.is_action_just_pressed("shoot"):
+			print(" player clicked shoot ")
+		
+		
+		if Input.is_action_just_pressed("shoot") and canShoot and not is_reloading:
+			if bulletCount > 0:
+				shoot()
+			elif ammocount > 0:
+				_reload()
+		
+		
+func shoot():
+	canShoot = false
+	var bullet_instance = BULLET.instantiate()
+	get_tree().root.add_child(bullet_instance)
+	bullet_instance.global_position = muzzle.global_position
+	bullet_instance.global_rotation = muzzle.global_rotation
+	
+	bulletCount -= 1
+	bullet_ammo_display.refresh_bullets(bulletCount)	
+	await get_tree().create_timer(fire_cooldown).timeout
+	canShoot = true
+	
+func _reload():
+	
+	if is_reloading or ammocount <= 0 or bulletCount == maxBulletCount:
+		return
+	is_reloading = true
+	await get_tree().create_timer(reload_time).timeout
+	var reloadCount = maxBulletCount - bulletCount
+	
+	if ammocount >= reloadCount:
+		bulletCount += reloadCount
+		ammocount -= reloadCount
+	else:
+		bulletCount += ammocount
+		ammocount = 0
+	bullet_ammo_display.refresh_bullets(bulletCount)
+	bullet_ammo_display.refresh_ammo_count(ammocount)
+	is_reloading = false
