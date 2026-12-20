@@ -1,10 +1,11 @@
 extends RigidBody2D
 
-const SPEED: int = 300
+var damage: int = 1
 var hit_wall: bool = false
 
-func launch(direction: Vector2) -> void:
-	linear_velocity = direction * SPEED
+func launch(direction: Vector2, speed: float) -> void:
+		print("bullet launched with speed: ", speed)
+		linear_velocity = direction * speed
 	
 func _on_body_entered(body: Node) -> void:
 	if hit_wall:
