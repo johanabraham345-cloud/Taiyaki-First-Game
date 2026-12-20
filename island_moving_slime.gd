@@ -2,6 +2,7 @@ extends Node2D
 
 const SPEED = 60
 var direction = 1
+@export var health: int = 3
 
 @onready var ray_right_down: RayCast2D = $RayRightDown
 @onready var ray_left_down: RayCast2D = $RayLeftDown
@@ -17,3 +18,12 @@ func _process(delta):
 		direction = 1
 		animated_sprite_2d.flip_h = false
 	position.x += direction * SPEED * delta
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("bullets"):
+		health -= 1 # bullet damage btw
+		modulate = Color.RED
+		await get_tree().create_timer(0.1).timeout
+		modulate = Color.WHITE
+		if health <= 0:
+			queue_free()
