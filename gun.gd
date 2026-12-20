@@ -6,14 +6,15 @@ const maxBulletCount = 4
 @onready var bullet_ammo_display: HBoxContainer = $CanvasLayer/BulletAmmoDisplay
 @onready var gun_reload: AudioStreamPlayer2D = $gun_reload
 @onready var gun_shot: AudioStreamPlayer2D = $gun_shot
-
+@export var bullet_scene: PackedScene
 var canShoot = true
 var bulletCount = maxBulletCount
 @export var ammocount = 4
 var fire_cooldown: float = 0.5
 @export var reload_time: float = 2.5
 var is_reloading: bool = false
-
+@export	var bullet_speed: float = 300
+@export	var damage: int = 2
 func _ready() -> void:
 	bullet_ammo_display.refresh_bullets(bulletCount)
 	bullet_ammo_display.refresh_ammo_count(ammocount)
@@ -49,8 +50,8 @@ func shoot():
 	get_tree().root.add_child(bullet_instance)
 	bullet_instance.global_position = muzzle.global_position
 	bullet_instance.global_rotation = muzzle.global_rotation
-	bullet_instance.launch(muzzle.global_transform.x)
-	
+	bullet_instance.launch(muzzle.global_transform.x, bullet_speed)
+	bullet_instance.damage = damage
 	bulletCount -= 1
 	bullet_ammo_display.refresh_bullets(bulletCount)	
 	
