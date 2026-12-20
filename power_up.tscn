@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bx757wrqgwdeq"]
+
+[ext_resource type="Script" uid="uid://c1hl7r3iwj1js" path="res://scripts/power_up.gd" id="1_ig136"]
+[ext_resource type="Texture2D" uid="uid://bwjonifi03oa6" path="res://assets/sprites/world_tileset.png" id="1_lbdsv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_717xq"]
+size = Vector2(12, 3)
+
+[node name="Power Up" type="StaticBody2D" unique_id=1503291632]
+collision_mask = 2
+script = ExtResource("1_ig136")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1101599052]
+texture = ExtResource("1_lbdsv")
+region_enabled = true
+region_rect = Rect2(112, 32, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404007883]
+shape = SubResource("RectangleShape2D_gff07")
+
+[node name="Hitzone" type="Area2D" parent="." unique_id=292285003]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitzone" unique_id=1703627188]
+position = Vector2(0, 9.5)
+shape = SubResource("RectangleShape2D_717xq")
+
+[connection signal="body_entered" from="Hitzone" to="." method="_on_hitzone_body_entered"]
