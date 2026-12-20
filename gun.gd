@@ -9,7 +9,7 @@ const maxBulletCount = 4
 
 var canShoot = true
 var bulletCount = maxBulletCount
-var ammocount = 16
+@export var ammocount = 4
 var fire_cooldown: float = 0.5
 @export var reload_time: float = 2.5
 var is_reloading: bool = false
@@ -53,6 +53,13 @@ func shoot():
 	
 	bulletCount -= 1
 	bullet_ammo_display.refresh_bullets(bulletCount)	
+	
+	if bulletCount == 0 and ammocount == 0:
+		hide()
+		$CanvasLayer.hide()
+		set_process(false)
+		return
+	
 	await get_tree().create_timer(fire_cooldown).timeout
 	canShoot = true
 	
