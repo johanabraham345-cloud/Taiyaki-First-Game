@@ -8,7 +8,6 @@
 
 [node name="Gun -1" type="Node2D" unique_id=23712152]
 script = ExtResource("1_n5apj")
-bullet_speed = 700.0
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=930599050]
 position = Vector2(32, -1)
