@@ -3,6 +3,7 @@ extends Node2D
 const SPEED = 60
 var direction = 1
 @export var health: float = 3
+@export var attack: float = 0.5
 
 @onready var ray_right_down: RayCast2D = $RayRightDown
 @onready var ray_left_down: RayCast2D = $RayLeftDown
@@ -29,3 +30,11 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		modulate = Color.WHITE
 		if health <= 0:
 			queue_free()
+	
+	elif body.is_in_group("player"):
+		while $Hurtbox.overlaps_body(body):
+			body.health -= 3.5
+			body.modulate = Color.RED
+			body.create_tween().tween_property(body,"modulate", Color.WHITE, 0.2)
+			print("player health", body.health)
+			await get_tree().create_timer(attack).timeout # time between each damage drom enemy

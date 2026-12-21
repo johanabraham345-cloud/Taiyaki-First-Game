@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@export var attack: float = 0.5
 
 @export var speed: float = 100
 @export var chase_distance: float = 120
@@ -101,3 +102,22 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		modulate = Color.WHITE
 		if health <= 0:
 			queue_free()
+			
+	elif body.is_in_group("player"):
+		while $Hurtbox.overlaps_body(body):
+			body.health -= 3.5
+			body.modulate = Color.RED
+			body.create_tween().tween_property(body,"modulate", Color.WHITE, 0.2)
+			print("player health", body.health)
+			await get_tree().create_timer(attack).timeout # time between each damage drom enemy
+
+			
+			
+func take_damage(amount: float) -> void:
+	health -= amount
+	modulate = Color.RED
+	create_tween().tween_property(self,"modulate",Color.WHITE, 0.3)
+	print("enemy health", health)
+	
+	if health <= 0:
+		queue_free()

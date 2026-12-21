@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d71doteref2h" path="res://scripts/flying_slime.gd" id="1_pttqg"]
 [ext_resource type="Texture2D" uid="uid://bb341440pls41" path="res://assets/sprites/slime_green.png" id="2_dhman"]
-[ext_resource type="PackedScene" uid="uid://i2oscdcqylge" path="res://scenes/kill_zone.tscn" id="3_dhman"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
 atlas = ExtResource("2_dhman")
@@ -43,9 +42,6 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l5glv"]
 size = Vector2(10, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vc65"]
-size = Vector2(10, 12)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
 size = Vector2(12, 14)
 
@@ -74,14 +70,9 @@ target_position = Vector2(0, -13)
 [node name="RayCast2Right" type="RayCast2D" parent="." unique_id=475992470]
 target_position = Vector2(13, 0)
 
-[node name="Kill Zone" parent="." unique_id=1157804150 instance=ExtResource("3_dhman")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Kill Zone" unique_id=153504580]
-shape = SubResource("RectangleShape2D_1vc65")
-
 [node name="Hurtbox" type="Area2D" parent="." unique_id=649713021]
 collision_layer = 0
-collision_mask = 4
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=699712108]
 shape = SubResource("RectangleShape2D_gff07")

@@ -12,15 +12,10 @@ func _physics_process(delta: float) -> void:
 	timer = 0
 	
 	for body in get_overlapping_bodies():
-		var target = body 
-		if not "health" in target:
+		var target = body
+		if not target.has_method("take_damage"):
 			target = body.get_parent()
-		if not "health" in target:
-			continue
-			
-		target.health -= 0.5
-		if target.health <= 0:
-			if target.is_in_group("player"):
-				get_tree().reload_current_scene()
-			else:
-				target.queue_free()
+		if target.has_method("take_damage"):
+			target.take_damage(damage_per_tick)
+		
+	

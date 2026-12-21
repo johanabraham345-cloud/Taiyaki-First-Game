@@ -187,3 +187,7 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1114229057]
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_gff07")
+
+[node name="Timer" type="Timer" parent="." unique_id=2100121659]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
