@@ -5,7 +5,7 @@ const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+@export var health: float = 10
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
