@@ -14,5 +14,10 @@ func appear() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		print("ammo type 3 picked up")
-		body.ammo_3 += 2
+		var gun = body.current_gun                 ## THIS IS FOR making sure if we pick up a ammo using a gun, it gets added to ammo unlike the previous version
+		if is_instance_valid(gun) and gun.gun_number == 3:
+			gun.ammocount += 2
+			gun.bullet_ammo_display.refresh_ammo_count(gun.ammocount)
+		else:
+			body.ammo_3 += 2
 		queue_free()
