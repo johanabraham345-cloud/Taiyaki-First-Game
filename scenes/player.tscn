@@ -196,52 +196,61 @@ shape = SubResource("CircleShape2D_gff07")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1650433526]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1189988284]
+[node name="Main Bar" type="HBoxContainer" parent="CanvasLayer" unique_id=1232423153]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -47.0
-offset_right = 200.0
+offset_top = -56.0
+offset_right = 204.0
 grow_vertical = 0
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0, 1)
 
-[node name="Ammo Row" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1750605558]
+[node name="Health_ammo" type="VBoxContainer" parent="CanvasLayer/Main Bar" unique_id=1189988284]
+layout_mode = 2
+
+[node name="Ammo Row" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1750605558]
 layout_mode = 2
 theme_override_constants/separation = 11
 
-[node name="Ammo 2" type="TextureRect" parent="CanvasLayer/VBoxContainer/Ammo Row" unique_id=977078955]
+[node name="Ammo 2" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=977078955]
 layout_mode = 2
 texture = ExtResource("3_tuyoq")
 
-[node name="Ammo 2 Label" type="Label" parent="CanvasLayer/VBoxContainer/Ammo Row" unique_id=2145672511]
+[node name="Ammo 2 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=2145672511]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
 
-[node name="Ammo 1" type="TextureRect" parent="CanvasLayer/VBoxContainer/Ammo Row" unique_id=636972741]
+[node name="Ammo 1" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=636972741]
 layout_mode = 2
 texture = ExtResource("5_smehm")
 
-[node name="Ammo 1 Label" type="Label" parent="CanvasLayer/VBoxContainer/Ammo Row" unique_id=973937461]
+[node name="Ammo 1 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=973937461]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
 
-[node name="Ammo 3" type="TextureRect" parent="CanvasLayer/VBoxContainer/Ammo Row" unique_id=210120409]
+[node name="Ammo 3" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=210120409]
 layout_mode = 2
 texture = ExtResource("6_ur7pv")
 
-[node name="Ammo 3 Label" type="Label" parent="CanvasLayer/VBoxContainer/Ammo Row" unique_id=1256527333]
+[node name="Ammo 3 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1256527333]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
 
-[node name="health_bar" type="ProgressBar" parent="CanvasLayer/VBoxContainer" unique_id=1066720018]
+[node name="health_bar" type="ProgressBar" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1066720018]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
 show_percentage = false
+
+[node name="Gun_collection" type="HBoxContainer" parent="CanvasLayer/Main Bar" unique_id=656876387]
+unique_name_in_owner = true
+layout_mode = 2
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

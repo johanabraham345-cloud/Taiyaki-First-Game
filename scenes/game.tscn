@@ -421,7 +421,7 @@ position = Vector2(1472, -183)
 
 [node name="Power Up" parent="." unique_id=1503291632 node_paths=PackedStringArray("items") instance=ExtResource("12_dinhu")]
 position = Vector2(1232, -152)
-items = [NodePath(""), NodePath("../ammo_2_pickup"), NodePath(""), NodePath("")]
+items = [null, NodePath("../ammo_2_pickup"), null, null]
 
 [node name="Sprite2D" parent="Power Up" index="0" unique_id=1101599052]
 region_rect = Rect2(64, 32, 16, 16)
