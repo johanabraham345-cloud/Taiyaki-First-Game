@@ -4,10 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="2_btwda"]
 [ext_resource type="AudioStream" uid="uid://beb0bbhpgmt6d" path="res://assets/sounds/gun reload.mp3" id="3_vwddh"]
 [ext_resource type="AudioStream" uid="uid://cmymqhhnbax7m" path="res://assets/sounds/gun_shot.mp3" id="4_kk11x"]
-[ext_resource type="PackedScene" uid="uid://4jrjxiljath2" path="res://scenes/bullet_ammo_display.tscn" id="5_o5dca"]
+[ext_resource type="PackedScene" uid="uid://dco1ug5jeh5sd" path="res://scenes/bullet_ammo_display_2.tscn" id="5_hcfoo"]
 
 [node name="Gun -2" type="Node2D" unique_id=23712152]
 script = ExtResource("1_hcfoo")
+bullet_speed = 400.0
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=930599050]
 position = Vector2(28.5, 0.5)
@@ -29,5 +30,4 @@ stream = ExtResource("4_kk11x")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1904409813]
 
-[node name="BulletAmmoDisplay" parent="CanvasLayer" unique_id=1545032607 instance=ExtResource("5_o5dca")]
-metadata/_edit_use_anchors_ = true
+[node name="BulletAmmoDisplay_2" parent="CanvasLayer" unique_id=1545032607 instance=ExtResource("5_hcfoo")]

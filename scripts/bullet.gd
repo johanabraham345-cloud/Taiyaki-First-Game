@@ -1,8 +1,8 @@
 extends RigidBody2D
 
-var damage: int = 1
+var damage: float = 1
 var hit_wall: bool = false
-
+@export var fly_time: float = 10
 func launch(direction: Vector2, speed: float) -> void:
 		print("bullet launched with speed: ", speed)
 		linear_velocity = direction * speed
@@ -17,6 +17,7 @@ func _on_body_entered(body: Node) -> void:
 	gravity_scale = 1
 
 
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	if not hit_wall: # ts only removes bullets that keeps on going
+func _ready() -> void:
+	await get_tree().create_timer(fly_time).timeout
+	if not hit_wall:
 		queue_free()

@@ -40,8 +40,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pttqg"]
-radius = 5.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5glv"]
+size = Vector2(10, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vc65"]
 size = Vector2(10, 12)
@@ -60,7 +60,7 @@ sprite_frames = SubResource("SpriteFrames_f4p5s")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=62322301]
-shape = SubResource("CircleShape2D_pttqg")
+shape = SubResource("RectangleShape2D_l5glv")
 
 [node name="RayCast2Down" type="RayCast2D" parent="." unique_id=1480604788]
 target_position = Vector2(0, 13)

@@ -1,6 +1,6 @@
 extends Node2D
 
-const BULLET = preload("res://scenes/bullet.tscn")
+const BULLET = preload("res://scenes/bullet_2.tscn")
 const maxBulletCount = 4
 @onready var muzzle: Marker2D = $Marker2D
 @onready var bullet_ammo_display: HBoxContainer = $CanvasLayer/BulletAmmoDisplay
@@ -9,12 +9,12 @@ const maxBulletCount = 4
 @export var bullet_scene: PackedScene
 var canShoot = true
 var bulletCount = maxBulletCount
-@export var ammocount = 4
-var fire_cooldown: float = 0.5
-@export var reload_time: float = 2.5
+@export var ammocount = 8
+var fire_cooldown: float = 0.75
+@export var reload_time: float = 2
 var is_reloading: bool = false
-@export	var bullet_speed: float = 300
-@export	var damage: int = 2
+@export	var bullet_speed: float = 500
+@export	var damage: float = 2
 func _ready() -> void:
 	bullet_ammo_display.refresh_bullets(bulletCount)
 	bullet_ammo_display.refresh_ammo_count(ammocount)

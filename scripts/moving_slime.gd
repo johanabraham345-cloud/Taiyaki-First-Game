@@ -2,7 +2,7 @@ extends Node2D
 
 const SPEED = 60
 var direction = 1
-@export var health: int = 3
+@export var health: float = 3
 @onready var ray_right: RayCast2D = $RayRight
 @onready var ray_left: RayCast2D = $RayLeft
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D

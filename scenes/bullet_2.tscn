@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dkkp4yf5vsbf"]
+
+[ext_resource type="Script" uid="uid://dtg127t51kswf" path="res://scripts/bullet.gd" id="1_xm0l7"]
+[ext_resource type="Texture2D" uid="uid://byuqmgj8yqld6" path="res://assets/Weapons/png@4x (1).png" id="2_xm0l7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gff07"]
+bounce = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
+size = Vector2(8.2, 3)
+
+[node name="Bullet_2" type="RigidBody2D" unique_id=1254697445 groups=["bullets"]]
+position = Vector2(-5, 3)
+collision_layer = 4
+collision_mask = 13
+physics_material_override = SubResource("PhysicsMaterial_gff07")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_xm0l7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=841651679]
+position = Vector2(1.9073486e-06, 4.7683716e-07)
+rotation = 1.5707964
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_xm0l7")
+region_enabled = true
+region_rect = Rect2(48, 24, 32, 84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944024466]
+position = Vector2(-0.099999905, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_gff07")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,9 +1,9 @@
 extends Node2D
-@export var health: int = 3
+@export var health: float = 3
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("bullets") and not body.hit_wall:
-		health -= 1 # bullet damage btw
+		health -= body.damage # bullet damage btw
 		body.hit_wall = true
 		body.gravity_scale = 1
 		modulate = Color.RED

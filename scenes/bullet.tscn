@@ -10,10 +10,12 @@ bounce = 0.5
 size = Vector2(6, 2)
 
 [node name="Bullet" type="RigidBody2D" unique_id=1254697445 groups=["bullets"]]
+position = Vector2(-5, 3)
 collision_layer = 4
-collision_mask = 9
+collision_mask = 13
 physics_material_override = SubResource("PhysicsMaterial_gff07")
 gravity_scale = 0.0
+can_sleep = false
 continuous_cd = 1
 contact_monitor = true
 max_contacts_reported = 1
@@ -27,12 +29,9 @@ texture = ExtResource("2_l5glv")
 region_enabled = true
 region_rect = Rect2(21, 41, 5, 15)
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1787086837]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944024466]
 position = Vector2(1.1368684e-13, 5.684342e-14)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_gff07")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
