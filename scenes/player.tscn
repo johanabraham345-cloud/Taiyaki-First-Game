@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://q76mcki5e3hu" path="res://assets/fonts/PixelOperator8.ttf" id="4_fjrip"]
 [ext_resource type="Texture2D" uid="uid://bulelfkg28am2" path="res://assets/Weapons/ammo-shotgun 32px.png" id="5_smehm"]
 [ext_resource type="Texture2D" uid="uid://dwqqc5lo3d7il" path="res://assets/Weapons/ammo-rifle-alt 32px.png" id="6_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="7_fjrip"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -175,6 +176,18 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_gff07"]
 radius = 5.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gff07"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(64, 48, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_717xq"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(128, 96, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s0r8"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(160, 48, 48, 16)
+
 [node name="Player" type="CharacterBody2D" unique_id=511108927 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_g2els")
@@ -252,5 +265,27 @@ show_percentage = false
 [node name="Gun_collection" type="HBoxContainer" parent="CanvasLayer/Main Bar" unique_id=656876387]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="gun_icon_1" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=276754507]
+custom_minimum_size = Vector2(48, 16)
+layout_mode = 2
+texture = SubResource("AtlasTexture_gff07")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="gun_icon_2" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1884571011]
+custom_minimum_size = Vector2(48, 16)
+layout_mode = 2
+texture = SubResource("AtlasTexture_717xq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="gun_icon_3" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1004349482]
+custom_minimum_size = Vector2(48, 16)
+layout_mode = 2
+texture = SubResource("AtlasTexture_2s0r8")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

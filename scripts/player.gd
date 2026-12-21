@@ -102,9 +102,6 @@ func equip(weapon_scene: PackedScene) -> void:
 		ammo_3 = 0
 	
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
-	if not collected_guns.has(current_gun.gun_number):
-		collected_guns.append(current_gun.gun_number)
-		add_gun_icon(current_gun.get_node("Sprite2D"))
 	
 func take_damage(amount: float) -> void:	
 	health -= amount
@@ -112,14 +109,3 @@ func take_damage(amount: float) -> void:
 	create_tween().tween_property(self,"modulate", Color.WHITE, 0.2)
 	print("player health", health)
 	
-func add_gun_icon(sprite: Sprite2D) -> void:
-	var icon := AtlasTexture.new()
-	icon.atlas = sprite.texture
-	icon.region = sprite.region_rect
-	
-	var rect := TextureRect.new()
-	rect.texture = icon
-	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	rect.custom_minimum_size = Vector2(48, 16)
-	%Gun_collection.add_child(rect)
