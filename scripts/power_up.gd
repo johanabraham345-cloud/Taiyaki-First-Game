@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-@export var item: Area2D
+@export var items: Array[Area2D] = []  ## to show many items using single powerup
 var used: bool = false
 	
 func _on_hitzone_body_entered(body: Node2D) -> void:
@@ -11,5 +11,7 @@ func _on_hitzone_body_entered(body: Node2D) -> void:
 		return
 
 	used = true
-	print("hit block ")
-	item.appear()
+	for item in items:
+		if is_instance_valid(item):
+			print("hit block ")
+			item.appear()

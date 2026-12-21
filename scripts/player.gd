@@ -1,20 +1,53 @@
 extends CharacterBody2D
 
 @onready var timer: Timer = $Timer
-
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
+
+@onready var health_bar: ProgressBar = %health_bar      # BOTTOM LEFT STUFF
+@onready var ammo_1_label: Label = %"Ammo 1 Label"  
+@onready var ammo_2_label: Label = %"Ammo 2 Label"
+@onready var ammo_3_label: Label = %"Ammo 3 Label"
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @export var health: float = 10:
 	set(value):
 		health = value
+		if health_bar:
+			health_bar.value = health
 		if health <= 0:
 			print("You Died")
 			Engine.time_scale = 0.5
 			$CollisionShape2D.queue_free()
 			timer.start()
 
+var ammo_1: int = 0:
+	set(value):
+		ammo_1 = value
+		if ammo_1_label:
+			ammo_1_label.text = str(ammo_1)
+			
+var ammo_2: int = 0:
+	set(value):
+		ammo_2 = value
+		if ammo_2_label:
+			ammo_2_label.text = str(ammo_2)
+			
+var ammo_3: int = 0:
+	set(value):
+		ammo_3 = value
+		if ammo_3_label:
+			ammo_3_label.text = str(ammo_3)
+
+
+func _ready() -> void:
+	health_bar.max_value = health
+	health_bar.value = health
+	
+	ammo_1_label.text = str(ammo_1)  # this is for showign the starting value
+	ammo_2_label.text = str(ammo_2)
+	ammo_3_label.text = str(ammo_3)
+	
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1
 	get_tree().reload_current_scene()
@@ -53,10 +86,21 @@ func _physics_process(delta: float) -> void:
 var current_gun: Node2D = null
 
 func equip(weapon_scene: PackedScene) -> void:
-	if current_gun:
-		current_gun.queue_free()
-	
+
+	if is_instance_valid(current_gun):
+		current_gun.queue_free # to remove the old gun and eqiup next gun
 	current_gun = weapon_scene.instantiate()
+	
+	if current_gun.gun_number == 1:
+		current_gun.ammocount += ammo_1
+		ammo_1 = 0
+	elif current_gun.gun_number == 2:
+		current_gun.ammocount += ammo_2
+		ammo_2 = 0
+	elif current_gun.gun_number == 3:
+		current_gun.ammocount += ammo_3
+		ammo_3 = 0
+	
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
 	
 	
@@ -65,7 +109,4 @@ func take_damage(amount: float) -> void:
 	modulate = Color.RED
 	create_tween().tween_property(self,"modulate", Color.WHITE, 0.2)
 	print("player health", health)
-	if health <= 0:
-		get_tree().reload_current_scene()
-		return
 	

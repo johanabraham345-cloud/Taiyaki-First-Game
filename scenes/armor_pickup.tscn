@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cjgu6nhul2iie"]
+
+[ext_resource type="Texture2D" uid="uid://cmunb3mk2u2c2" path="res://assets/Weapons/health-armor 32px.png" id="1_djwp2"]
+[ext_resource type="Script" uid="uid://b1vnr2s36r5lw" path="res://scripts/armor_pickup.gd" id="1_p4283"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2qcm"]
+atlas = ExtResource("1_djwp2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qcru"]
+size = Vector2(20, 21)
+
+[node name="armor_pickup" type="Area2D" unique_id=368607205]
+position = Vector2(3, -3)
+script = ExtResource("1_p4283")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=515828802]
+texture = SubResource("AtlasTexture_n2qcm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543157392]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_2qcru")

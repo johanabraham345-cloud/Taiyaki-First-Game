@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://drn4c8ftou166"]
+
+[ext_resource type="Script" uid="uid://crd38b7vgkh11" path="res://scripts/ammo_2_pickup.gd" id="1_gmml3"]
+[ext_resource type="Texture2D" uid="uid://d2eotukpftfeg" path="res://assets/Weapons/ammo-pistol 32px.png" id="2_gmml3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s5vt"]
+atlas = ExtResource("2_gmml3")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qcru"]
+size = Vector2(20, 21)
+
+[node name="ammo_2_pickup" type="Area2D" unique_id=368607205]
+position = Vector2(3, -3)
+collision_mask = 2
+script = ExtResource("1_gmml3")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1538107474]
+texture = SubResource("AtlasTexture_0s5vt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543157392]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_2qcru")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

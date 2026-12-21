@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c4tngppip3yaw"]
+
+[ext_resource type="Script" uid="uid://bp2b6uj7ysmkn" path="res://scripts/gun__3.gd" id="1_wxjjj"]
+[ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="2_lqscl"]
+[ext_resource type="AudioStream" uid="uid://beb0bbhpgmt6d" path="res://assets/sounds/gun reload.mp3" id="3_b7tj2"]
+[ext_resource type="AudioStream" uid="uid://cmymqhhnbax7m" path="res://assets/sounds/gun_shot.mp3" id="4_aamit"]
+[ext_resource type="PackedScene" uid="uid://cgykhhb5blbba" path="res://scenes/bullet_ammo_display_3.tscn" id="5_lcr42"]
+
+[node name="Gun -3" type="Node2D" unique_id=23712152]
+script = ExtResource("1_wxjjj")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=930599050]
+position = Vector2(39, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1681799483]
+z_index = 1
+position = Vector2(21, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_lqscl")
+region_enabled = true
+region_rect = Rect2(160, 48, 48, 16)
+
+[node name="gun_reload" type="AudioStreamPlayer2D" parent="." unique_id=2082050264]
+stream = ExtResource("3_b7tj2")
+volume_db = 7.752
+
+[node name="gun_shot" type="AudioStreamPlayer2D" parent="." unique_id=1152526391]
+stream = ExtResource("4_aamit")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1904409813]
+
+[node name="BulletAmmoDisplay_3" parent="CanvasLayer" unique_id=1545032607 instance=ExtResource("5_lcr42")]

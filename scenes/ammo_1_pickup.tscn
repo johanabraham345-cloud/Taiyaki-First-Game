@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8vdndjwu2mij"]
+
+[ext_resource type="Script" uid="uid://pbwgf5d2whp4" path="res://scripts/ammo_1_pickup.gd" id="1_fd2b7"]
+[ext_resource type="Texture2D" uid="uid://bulelfkg28am2" path="res://assets/Weapons/ammo-shotgun 32px.png" id="2_fd2b7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4nsk"]
+atlas = ExtResource("2_fd2b7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_717xq"]
+
+[node name="ammo_1_pickup" type="Area2D" unique_id=368607205]
+collision_mask = 2
+script = ExtResource("1_fd2b7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=82195613]
+texture = SubResource("AtlasTexture_l4nsk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543157392]
+shape = SubResource("RectangleShape2D_717xq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

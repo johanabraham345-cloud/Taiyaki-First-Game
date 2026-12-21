@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cleihm848f8vs"]
+
+[ext_resource type="Script" uid="uid://ievo0yud58on" path="res://scripts/health_pickup.gd" id="1_3p6mu"]
+[ext_resource type="Texture2D" uid="uid://c7ag8jp4gpv5o" path="res://assets/Weapons/health-red 32px.png" id="1_ciapp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gff07"]
+atlas = ExtResource("1_ciapp")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_717xq"]
+
+[node name="health_pickup" type="Area2D" unique_id=368607205]
+script = ExtResource("1_3p6mu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=515828802]
+texture = SubResource("AtlasTexture_gff07")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543157392]
+shape = SubResource("RectangleShape2D_717xq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -9,8 +9,12 @@ const maxBulletCount = 4
 @export var bullet_scene: PackedScene
 var canShoot = true
 var bulletCount = maxBulletCount
-@export var ammocount = 8
+@export var ammocount = 0
 var fire_cooldown: float = 0.75
+
+@export var gun_number: int = 1
+# THis specifies the gun ammo type in players
+
 @export var reload_time: float = 2
 var is_reloading: bool = false
 @export	var bullet_speed: float = 500

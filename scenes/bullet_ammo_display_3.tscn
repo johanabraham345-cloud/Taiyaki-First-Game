@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cgykhhb5blbba"]
+
+[ext_resource type="Script" uid="uid://m4gsaf4lmur7" path="res://bullet_ammo_display_3.gd" id="1_s7q5o"]
+[ext_resource type="Texture2D" uid="uid://dwqqc5lo3d7il" path="res://assets/Weapons/ammo-rifle-alt 32px.png" id="2_adtnu"]
+[ext_resource type="FontFile" uid="uid://q76mcki5e3hu" path="res://assets/fonts/PixelOperator8.ttf" id="3_2u7gt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4283"]
+atlas = ExtResource("2_adtnu")
+region = Rect2(11, 6, 5, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymh5t"]
+atlas = ExtResource("2_adtnu")
+region = Rect2(11, 6, 5, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyukl"]
+atlas = ExtResource("2_adtnu")
+
+[node name="BulletAmmoDisplay_3" type="HBoxContainer" unique_id=1545032607]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_bottom = 32.0
+grow_horizontal = 0
+scale = Vector2(4, 4)
+pivot_offset = Vector2(88, 0)
+theme_override_constants/separation = 25
+script = ExtResource("1_s7q5o")
+
+[node name="bullet_display" type="HBoxContainer" parent="." unique_id=449137837]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="bullet_display" unique_id=297112722]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_p4283")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="bullet_display" unique_id=425378837]
+custom_minimum_size = Vector2(8, 21)
+layout_mode = 2
+texture = SubResource("AtlasTexture_ymh5t")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ammo_display" type="HBoxContainer" parent="." unique_id=1814138971]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="TextureRect" type="TextureRect" parent="ammo_display" unique_id=1801644352]
+layout_mode = 2
+texture = SubResource("AtlasTexture_tyukl")
+stretch_mode = 5
+
+[node name="ammocount" type="Label" parent="ammo_display" unique_id=1200747225]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_2u7gt")
+theme_override_font_sizes/font_size = 16
+text = "4"

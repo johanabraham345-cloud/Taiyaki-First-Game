@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cwqthat2jcj4w"]
+
+[ext_resource type="Script" uid="uid://dtg127t51kswf" path="res://scripts/bullet.gd" id="1_5buwo"]
+[ext_resource type="Texture2D" uid="uid://k7wqipbf4rvg" path="res://assets/Weapons/2D Pickups v6.2 spritesheet.png" id="2_8f1hy"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gff07"]
+bounce = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqscl"]
+size = Vector2(8.2, 2)
+
+[node name="Bullet" type="RigidBody2D" unique_id=1254697445 groups=["bullets"]]
+position = Vector2(-5, 3)
+collision_layer = 4
+collision_mask = 13
+physics_material_override = SubResource("PhysicsMaterial_gff07")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_5buwo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=841651679]
+position = Vector2(1.9073486e-06, 4.7683716e-07)
+rotation = 1.5707964
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_8f1hy")
+region_enabled = true
+region_rect = Rect2(48, 70, 5, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944024466]
+position = Vector2(-0.099999905, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_lqscl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
