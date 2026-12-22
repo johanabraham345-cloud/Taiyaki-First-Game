@@ -18,6 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if is_instance_valid(gun) and gun.gun_number == 3:
 			gun.ammocount += 2
 			gun.bullet_ammo_display.refresh_ammo_count(gun.ammocount)
+			body.update_ammo_labels()
 		else:
 			body.ammo_3 += 2
 		queue_free()

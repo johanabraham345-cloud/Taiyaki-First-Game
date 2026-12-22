@@ -27,20 +27,23 @@ var gun_scene_3: PackedScene
 			timer.start()
 
 var ammo_1: int = 0:
-	set(value):
+	set(value):      # Change here to make sure it shows gun mag ammo asw
 		ammo_1 = value
+		update_ammo_labels()
 		if ammo_1_label:
 			ammo_1_label.text = str(ammo_1)
 			
 var ammo_2: int = 0:
 	set(value):
 		ammo_2 = value
+		update_ammo_labels()
 		if ammo_2_label:
 			ammo_2_label.text = str(ammo_2)
 			
 var ammo_3: int = 0:
 	set(value):
 		ammo_3 = value
+		update_ammo_labels()
 		if ammo_3_label:
 			ammo_3_label.text = str(ammo_3)
 
@@ -48,10 +51,7 @@ var ammo_3: int = 0:
 func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
-	
-	ammo_1_label.text = str(ammo_1)  # this is for showign the starting value
-	ammo_2_label.text = str(ammo_2)
-	ammo_3_label.text = str(ammo_3)
+	update_ammo_labels()  # again to ensure gun mag ammo
 	
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1
@@ -102,7 +102,7 @@ var current_gun: Node2D = null
 
 
 func toggle_gun(n: int, scene: PackedScene) -> void:
-	if is_instance_valid(current_gun) and current_gun.gun_number == n:
+	if is_instance_valid(current_gun) and current_gun.gun_number == n and current_gun.visible:
 		unequip()
 	else:
 		equip(scene, true)
@@ -111,32 +111,37 @@ func toggle_gun(n: int, scene: PackedScene) -> void:
 func equip(weapon_scene: PackedScene, from_inventory: bool = false) -> void:
 	unequip()
 	
-	var new_gun = weapon_scene.instantiate()
-	var n = new_gun.gun_number
-	
 
 	current_gun = weapon_scene.instantiate()
-	
 	if from_inventory:
 		current_gun.ammocount = 0
 		current_gun.bulletCount = 0
-	
+
 	if current_gun.gun_number == 1:
+		gun_scene_1 = weapon_scene
 		current_gun.ammocount += ammo_1
 		ammo_1 = 0
 		%gun_icon_1.show()
 		
 	elif current_gun.gun_number == 2:
+		gun_scene_2 = weapon_scene
 		current_gun.ammocount += ammo_2
 		ammo_2 = 0
 		%gun_icon_2.show()
 
 	elif current_gun.gun_number == 3:
+		gun_scene_3 = weapon_scene
 		current_gun.ammocount += ammo_3
 		ammo_3 = 0
 		%gun_icon_3.show()
 		
+	if from_inventory:
+		var load = min(current_gun.maxBulletCount, current_gun.ammocount)
+		current_gun.ammocount = load
+		current_gun.bulletCount = load  # To auto load if we equip a gun from inventory
+	
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
+	update_ammo_labels()
 	
 func take_damage(amount: float) -> void:	
 	health -= amount
@@ -154,6 +159,25 @@ func unequip() -> void:
 	elif current_gun.gun_number == 2:
 		ammo_2 += left
 	elif current_gun.gun_number == 3:
-		ammo_3 == left
+		ammo_3 += left
 	current_gun.queue_free()
 	current_gun = null
+	update_ammo_labels()
+	
+func update_ammo_labels() -> void:
+	if not ammo_1_label:
+		return
+	var total_1 = ammo_1
+	var total_2 = ammo_2
+	var total_3 = ammo_3
+	if is_instance_valid(current_gun):
+		var in_gun = current_gun.ammocount + current_gun.bulletCount
+		if current_gun.gun_number == 1:
+			total_1 += in_gun
+		elif current_gun.gun_number == 2: # This is for to make ammo invenotry show entire mag and inventory count
+			total_2 += in_gun
+		elif current_gun.gun_number == 3:
+			total_3 += in_gun
+	ammo_1_label.text = str(total_1)
+	ammo_2_label.text = str(total_2)
+	ammo_3_label.text = str(total_3)

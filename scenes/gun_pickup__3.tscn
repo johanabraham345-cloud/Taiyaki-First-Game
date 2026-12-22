@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lre1jcef4wxo"]
 
-[ext_resource type="Script" uid="uid://bapckbm27ruh3" path="res://scripts/gun_pickup__2.gd" id="1_pa3nt"]
+[ext_resource type="Script" uid="uid://djv2lvmjo75c6" path="res://scripts/gun_pickup__3.gd" id="1_pa3nt"]
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="2_i1722"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]

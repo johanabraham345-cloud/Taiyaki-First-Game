@@ -59,6 +59,7 @@ func shoot():
 	bullet_instance.damage = damage
 	bulletCount -= 1
 	bullet_ammo_display.refresh_bullets(bulletCount)	
+	get_tree().get_first_node_in_group("player").update_ammo_labels()
 	
 	if bulletCount == 0 and ammocount == 0:
 		hide()
@@ -86,4 +87,5 @@ func _reload():
 		ammocount = 0
 	bullet_ammo_display.refresh_bullets(bulletCount)
 	bullet_ammo_display.refresh_ammo_count(ammocount)
+	get_tree().get_first_node_in_group("player").update_ammo_labels()
 	is_reloading = false

@@ -14,9 +14,11 @@ func _on_body_entered(body: Node2D) -> void:
 		print("ammo type 1 picked up")
 		var gun = body.current_gun       ## THIS IS FOR making sure if we pick up a ammo using a gun, it gets added to ammo unlike the previous version
 		if is_instance_valid(gun) and gun.gun_number == 1:
-			gun.ammoucount += 4
+			gun.ammocount += 4
 			gun.bullet_ammo_display.refresh_ammo_count(gun.ammocount)
-		body.ammo_1 += 4
+			body.update_ammo_labels()
+		else:
+			body.ammo_1 += 4
 		queue_free()
 		
 	
