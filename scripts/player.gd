@@ -8,7 +8,12 @@ const JUMP_VELOCITY = -300.0
 @onready var ammo_1_label: Label = %"Ammo 1 Label"  
 @onready var ammo_2_label: Label = %"Ammo 2 Label"
 @onready var ammo_3_label: Label = %"Ammo 3 Label"
-var collected_guns: Array = [] # for gun collections
+
+var gun_scene_1: PackedScene
+var gun_scene_2: PackedScene
+var gun_scene_3: PackedScene
+
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @export var health: float = 10:
 	set(value):
@@ -53,6 +58,14 @@ func _on_timer_timeout() -> void:
 	get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
+	
+	if Input.is_action_just_pressed("gun_1") and gun_scene_1:
+		toggle_gun(1, gun_scene_1)
+	if Input.is_action_just_pressed("gun_2") and gun_scene_2:
+		toggle_gun(2, gun_scene_2)
+	if Input.is_action_just_pressed("gun_3") and gun_scene_3:
+		toggle_gun(3, gun_scene_3)
+		
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -85,22 +98,44 @@ func _physics_process(delta: float) -> void:
 
 var current_gun: Node2D = null
 
-func equip(weapon_scene: PackedScene) -> void:
+	
 
-	if is_instance_valid(current_gun):
-		current_gun.queue_free # to remove the old gun and eqiup next gun
+
+func toggle_gun(n: int, scene: PackedScene) -> void:
+	if is_instance_valid(current_gun) and current_gun.gun_number == n:
+		unequip()
+	else:
+		equip(scene, true)
+		
+		
+func equip(weapon_scene: PackedScene, from_inventory: bool = false) -> void:
+	unequip()
+	
+	var new_gun = weapon_scene.instantiate()
+	var n = new_gun.gun_number
+	
+
 	current_gun = weapon_scene.instantiate()
+	
+	if from_inventory:
+		current_gun.ammocount = 0
+		current_gun.bulletCount = 0
 	
 	if current_gun.gun_number == 1:
 		current_gun.ammocount += ammo_1
 		ammo_1 = 0
+		%gun_icon_1.show()
+		
 	elif current_gun.gun_number == 2:
 		current_gun.ammocount += ammo_2
 		ammo_2 = 0
+		%gun_icon_2.show()
+
 	elif current_gun.gun_number == 3:
 		current_gun.ammocount += ammo_3
 		ammo_3 = 0
-	
+		%gun_icon_3.show()
+		
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
 	
 func take_damage(amount: float) -> void:	
@@ -109,3 +144,16 @@ func take_damage(amount: float) -> void:
 	create_tween().tween_property(self,"modulate", Color.WHITE, 0.2)
 	print("player health", health)
 	
+
+func unequip() -> void:
+	if not is_instance_valid(current_gun):
+		return
+	var left = current_gun.ammocount + current_gun.bulletCount # idk how this works, but it works
+	if current_gun.gun_number == 1:          # THis is to know how many ammo in inventory and in gun after un equiping
+		ammo_1 += left
+	elif current_gun.gun_number == 2:
+		ammo_2 += left
+	elif current_gun.gun_number == 3:
+		ammo_3 == left
+	current_gun.queue_free()
+	current_gun = null
