@@ -11,6 +11,11 @@ const JUMP_VELOCITY = -300.0
 @onready var health_label: Label = %"Health Label"
 @onready var armor_label: Label = %"Armor Label"
 
+
+var mag_1: int = 0
+var mag_2: int = 0  # for saving how many ammo were there when de equiped
+var mag_3: int = 0
+
 var armor_strength: float = 0:
 	set(value):
 		armor_strength = value
@@ -152,25 +157,26 @@ func equip(weapon_scene: PackedScene, from_inventory: bool = false) -> void:
 		gun_scene_1 = weapon_scene
 		current_gun.ammocount += ammo_1
 		ammo_1 = 0
+		current_gun.bulletCount += mag_1 # THis auto loads the previous saved ammo count 
+		mag_1 = 0 # resetting to 0	
 		%gun_icon_1.show()
 		
 	elif current_gun.gun_number == 2:
 		gun_scene_2 = weapon_scene
 		current_gun.ammocount += ammo_2
 		ammo_2 = 0
+		current_gun.bulletCount += mag_2
+		mag_2 = 0
 		%gun_icon_2.show()
 
 	elif current_gun.gun_number == 3:
 		gun_scene_3 = weapon_scene
 		current_gun.ammocount += ammo_3
 		ammo_3 = 0
-		%gun_icon_3.show()
+		current_gun.bulletCount += mag_3
+		mag_3 = 0
+		%gun_icon_3.show() 
 		
-	if from_inventory:
-		var load = min(current_gun.maxBulletCount, current_gun.ammocount)
-		current_gun.ammocount -= load
-		current_gun.bulletCount = load  # To auto load if we equip a gun from inventory
-	
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
 	update_ammo_labels()
 	update_gun_icons()
@@ -185,13 +191,16 @@ func take_damage(amount: float) -> void:
 func unequip() -> void:
 	if not is_instance_valid(current_gun):
 		return
-	var left = current_gun.ammocount + current_gun.bulletCount # idk how this works, but it works
 	if current_gun.gun_number == 1:          # THis is to know how many ammo in inventory and in gun after un equiping
-		ammo_1 += left
+		ammo_1 += current_gun.ammocount
+		mag_1 = current_gun.bulletCount
 	elif current_gun.gun_number == 2:
-		ammo_2 += left
+		ammo_2 += current_gun.ammocount
+		mag_2 = current_gun.bulletCount
 	elif current_gun.gun_number == 3:
-		ammo_3 += left
+		ammo_3 += current_gun.ammocount
+		mag_3 = current_gun.bulletCount
+		
 	current_gun.queue_free()
 	current_gun = null
 	update_ammo_labels()
@@ -200,9 +209,9 @@ func unequip() -> void:
 func update_ammo_labels() -> void:
 	if not ammo_1_label:
 		return
-	var total_1 = ammo_1
-	var total_2 = ammo_2
-	var total_3 = ammo_3
+	var total_1 = ammo_1 + mag_1
+	var total_2 = ammo_2 + mag_2
+	var total_3 = ammo_3 + mag_3
 	if is_instance_valid(current_gun):
 		var in_gun = current_gun.ammocount + current_gun.bulletCount
 		if current_gun.gun_number == 1:
@@ -214,6 +223,7 @@ func update_ammo_labels() -> void:
 	ammo_1_label.text = str(total_1)
 	ammo_2_label.text = str(total_2)
 	ammo_3_label.text = str(total_3)
+	ammo_3_label.text = current_gun.bulletCount
 
 func update_gun_icons() -> void:
 	var faded = Color(1, 1, 1, 0.4) # Translucentyyy typa color

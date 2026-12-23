@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dg8ulo02fh1eh"]
 
-[ext_resource type="Script" uid="uid://cx7vkagk0oinr" path="res://coin.gd" id="1_i64fm"]
+[ext_resource type="Script" uid="uid://cx7vkagk0oinr" path="res://scripts/coin.gd" id="1_i64fm"]
 [ext_resource type="Texture2D" uid="uid://c7g4csxlgs8dq" path="res://assets/sprites/coin.png" id="1_rwqht"]
 [ext_resource type="AudioStream" uid="uid://bpg283c5l8t6o" path="res://assets/sounds/coin.wav" id="3_11l1o"]
 
@@ -200,6 +200,8 @@ _data = {
 [node name="Coin" type="Area2D" unique_id=1605023727]
 collision_mask = 2
 script = ExtResource("1_i64fm")
+pop_speed = null
+gravity_1 = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=942724156]
 position = Vector2(-1, 0)

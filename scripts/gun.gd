@@ -47,7 +47,8 @@ func _process(delta: float) -> void:
 			gun_shot.play()
 		elif ammocount > 0:
 			_reload()
-		
+		else:
+			flash_empty() # to make the dispaly flash red
 func shoot():
 	canShoot = false
 	var bullet_instance = BULLET.instantiate()
@@ -89,3 +90,14 @@ func _reload():
 	bullet_ammo_display.refresh_ammo_count(ammocount)
 	get_tree().get_first_node_in_group("player").update_ammo_labels()
 	is_reloading = false
+
+func flash_empty() -> void:
+	bullet_ammo_display.modulate = Color.RED
+	for bullet in bullet_ammo_display.bullet_display.get_children():
+		bullet.modulate = Color.RED
+#	create_tween().tween_property(bullet_ammo_display, "modulate", Color.WHITE, 1)
+	await get_tree().create_timer(0.5).timeout
+	bullet_ammo_display.modulate = Color.WHITE
+	for bullet in bullet_ammo_display.bullet_display.get_children():
+		bullet.modulate = Color.BLACK # reverting back to og black color
+	
