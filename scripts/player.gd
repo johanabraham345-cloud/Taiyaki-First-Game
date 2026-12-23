@@ -3,20 +3,46 @@ extends CharacterBody2D
 @onready var timer: Timer = $Timer
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
-
+@onready var armor_bar: ProgressBar = $"CanvasLayer/Main Bar/Health_ammo/ArmorBar"
 @onready var health_bar: ProgressBar = %health_bar      # BOTTOM LEFT STUFF
 @onready var ammo_1_label: Label = %"Ammo 1 Label"  
 @onready var ammo_2_label: Label = %"Ammo 2 Label"
 @onready var ammo_3_label: Label = %"Ammo 3 Label"
+@onready var health_label: Label = %"Health Label"
+@onready var armor_label: Label = %"Armor Label"
 
+var armor_strength: float = 0:
+	set(value):
+		armor_strength = value
+		if armor_bar:
+			armor_bar.value = armor_strength
+			armor_bar.visible = armor_strength > 0
 var gun_scene_1: PackedScene
 var gun_scene_2: PackedScene
 var gun_scene_3: PackedScene
-
-
+var armor: int = 0:
+	set(value):
+		armor = value
+		if armor_label:
+			armor_label.text = str(armor)
+			
+@export var armor_prot: float = 10
+var heal: int = 0:
+	set(value):
+		heal = value
+		if health_label:
+			health_label.text = str(heal)
+			
+@export var heal_amount: float = 5
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
 @export var health: float = 10:
 	set(value):
+		var damage = health - value
+		if damage > 0 and armor_strength > 0:
+			var absorbed = min(damage, armor_strength)
+			armor_strength -= absorbed
+			value += absorbed
 		health = value
 		if health_bar:
 			health_bar.value = health
@@ -30,28 +56,27 @@ var ammo_1: int = 0:
 	set(value):      # Change here to make sure it shows gun mag ammo asw
 		ammo_1 = value
 		update_ammo_labels()
-		if ammo_1_label:
-			ammo_1_label.text = str(ammo_1)
 			
 var ammo_2: int = 0:
 	set(value):
 		ammo_2 = value
 		update_ammo_labels()
-		if ammo_2_label:
-			ammo_2_label.text = str(ammo_2)
+
 			
 var ammo_3: int = 0:
 	set(value):
 		ammo_3 = value
 		update_ammo_labels()
-		if ammo_3_label:
-			ammo_3_label.text = str(ammo_3)
+
 
 
 func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
 	update_ammo_labels()  # again to ensure gun mag ammo
+	health_label.text = str(heal)
+	armor_label.text = str(armor)
+	armor_bar.max_value = armor_prot
 	
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1
@@ -65,7 +90,13 @@ func _physics_process(delta: float) -> void:
 		toggle_gun(2, gun_scene_2)
 	if Input.is_action_just_pressed("gun_3") and gun_scene_3:
 		toggle_gun(3, gun_scene_3)
-		
+	if Input.is_action_just_pressed("heal") and heal > 0:
+		heal_player()
+		heal -= 1
+		print("Healed player, health =", health)
+	if Input.is_action_just_pressed("armor") and armor > 0:
+		armor_strength = armor_prot
+		armor -= 1
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -137,7 +168,7 @@ func equip(weapon_scene: PackedScene, from_inventory: bool = false) -> void:
 		
 	if from_inventory:
 		var load = min(current_gun.maxBulletCount, current_gun.ammocount)
-		current_gun.ammocount = load
+		current_gun.ammocount -= load
 		current_gun.bulletCount = load  # To auto load if we equip a gun from inventory
 	
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
@@ -201,3 +232,6 @@ func update_gun_icons() -> void:
 		%gun_icon_2.modulate = normal
 	elif current_gun.gun_number == 3:
 		%gun_icon_3.modulate = normal
+
+func heal_player() -> void:
+	health = min(health + heal_amount, health_bar.max_value)

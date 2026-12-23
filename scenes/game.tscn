@@ -17,7 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://belx2ikwktffh" path="res://scenes/gun_pickup__1.tscn" id="17_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://c8vdndjwu2mij" path="res://scenes/ammo_1_pickup.tscn" id="18_264po"]
 [ext_resource type="PackedScene" uid="uid://drn4c8ftou166" path="res://scenes/ammo_2_pickup.tscn" id="18_ssvqc"]
+[ext_resource type="PackedScene" uid="uid://cleihm848f8vs" path="res://scenes/health_pickup.tscn" id="19_1kice"]
 [ext_resource type="PackedScene" uid="uid://lre1jcef4wxo" path="res://scenes/gun_pickup__3.tscn" id="19_264po"]
+[ext_resource type="PackedScene" uid="uid://cjgu6nhul2iie" path="res://scenes/armor_pickup.tscn" id="20_1kice"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("1_yqjtg")
@@ -438,5 +440,15 @@ position = Vector2(956, -105)
 
 [node name="GunPickup -3" parent="." unique_id=1995560790 instance=ExtResource("19_264po")]
 position = Vector2(753, -104)
+
+[node name="Power Up3" parent="." unique_id=1399916163 node_paths=PackedStringArray("items") instance=ExtResource("12_dinhu")]
+position = Vector2(1089, -151)
+items = [NodePath("../health_pickup"), NodePath("../armor_pickup")]
+
+[node name="health_pickup" parent="." unique_id=368607205 instance=ExtResource("19_1kice")]
+position = Vector2(1122, -122)
+
+[node name="armor_pickup" parent="." unique_id=916516174 instance=ExtResource("20_1kice")]
+position = Vector2(1056, -140)
 
 [editable path="Power Up"]

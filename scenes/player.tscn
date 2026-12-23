@@ -2,11 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://djt4k46m34kks" path="res://assets/sprites/knight.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://p5twulspol42" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://c7ag8jp4gpv5o" path="res://assets/Weapons/health-red 32px.png" id="3_smehm"]
 [ext_resource type="Texture2D" uid="uid://d2eotukpftfeg" path="res://assets/Weapons/ammo-pistol 32px.png" id="3_tuyoq"]
 [ext_resource type="FontFile" uid="uid://q76mcki5e3hu" path="res://assets/fonts/PixelOperator8.ttf" id="4_fjrip"]
 [ext_resource type="Texture2D" uid="uid://bulelfkg28am2" path="res://assets/Weapons/ammo-shotgun 32px.png" id="5_smehm"]
 [ext_resource type="Texture2D" uid="uid://dwqqc5lo3d7il" path="res://assets/Weapons/ammo-rifle-alt 32px.png" id="6_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="7_fjrip"]
+[ext_resource type="Texture2D" uid="uid://cmunb3mk2u2c2" path="res://assets/Weapons/health-armor 32px.png" id="8_ur7pv"]
+[ext_resource type="FontFile" uid="uid://dui4ohdurq0tb" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="9_y4r1p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -176,6 +179,37 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_gff07"]
 radius = 5.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mqq2"]
+atlas = ExtResource("3_smehm")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2wvv"]
+bg_color = Color(0, 0, 0, 0.23529412)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gff07"]
+bg_color = Color(0, 0, 0, 0.6509804)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur7pv"]
+bg_color = Color(0, 0, 0, 0.23529412)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4r1p"]
+bg_color = Color(0.16862746, 0.49019608, 0.27450982, 0.69803923)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_717xq"]
 atlas = ExtResource("7_fjrip")
 region = Rect2(128, 96, 32, 16)
@@ -226,46 +260,112 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 11
 
-[node name="Ammo 2" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=977078955]
+[node name="Ammo1" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1469984740]
 layout_mode = 2
-texture = ExtResource("3_tuyoq")
+theme_override_constants/separation = -1
 
-[node name="Ammo 2 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=2145672511]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = ExtResource("4_fjrip")
-text = "0"
-
-[node name="Ammo 1" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=636972741]
+[node name="Ammo 1" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo1" unique_id=636972741]
 layout_mode = 2
 texture = ExtResource("5_smehm")
 
-[node name="Ammo 1 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=973937461]
+[node name="Ammo 1 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo1" unique_id=973937461]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
 
-[node name="Ammo 3" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=210120409]
+[node name="Ammo2" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=405995646]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="Ammo 2" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo2" unique_id=977078955]
+layout_mode = 2
+texture = ExtResource("3_tuyoq")
+
+[node name="Ammo 2 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo2" unique_id=2145672511]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="Ammo3" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=439038443]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="Ammo 3" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo3" unique_id=210120409]
 layout_mode = 2
 texture = ExtResource("6_ur7pv")
 
-[node name="Ammo 3 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1256527333]
+[node name="Ammo 3 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo3" unique_id=1256527333]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
+
+[node name="HealthGroup" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1858483235]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="Health" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/HealthGroup" unique_id=1376406952]
+layout_mode = 2
+texture = SubResource("AtlasTexture_3mqq2")
+
+[node name="Health Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/HealthGroup" unique_id=1627028907]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="ArmorGroup" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=554039102]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="Armor" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/ArmorGroup" unique_id=2095465723]
+layout_mode = 2
+texture = ExtResource("8_ur7pv")
+
+[node name="Armor Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/ArmorGroup" unique_id=1893612740]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="ArmorBar" type="ProgressBar" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1298398864]
+visible = false
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_d2wvv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gff07")
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/ArmorBar" unique_id=1975042125]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.5
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("9_y4r1p")
+theme_override_font_sizes/font_size = 11
+text = "ARMOR"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="health_bar" type="ProgressBar" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1066720018]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ur7pv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_y4r1p")
 show_percentage = false
 
 [node name="Gun_collection" type="HBoxContainer" parent="CanvasLayer/Main Bar" unique_id=656876387]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 2
 
 [node name="gun_icon_2" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1884571011]
 unique_name_in_owner = true

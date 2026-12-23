@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://bxlloebyye78s"]
+
+[ext_resource type="Texture2D" uid="uid://djt4k46m34kks" path="res://assets/sprites/knight.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://p5twulspol42" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://c7ag8jp4gpv5o" path="res://assets/Weapons/health-red 32px.png" id="3_smehm"]
+[ext_resource type="Texture2D" uid="uid://d2eotukpftfeg" path="res://assets/Weapons/ammo-pistol 32px.png" id="3_tuyoq"]
+[ext_resource type="FontFile" uid="uid://q76mcki5e3hu" path="res://assets/fonts/PixelOperator8.ttf" id="4_fjrip"]
+[ext_resource type="Texture2D" uid="uid://bulelfkg28am2" path="res://assets/Weapons/ammo-shotgun 32px.png" id="5_smehm"]
+[ext_resource type="Texture2D" uid="uid://dwqqc5lo3d7il" path="res://assets/Weapons/ammo-rifle-alt 32px.png" id="6_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="7_fjrip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(224, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(160, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(192, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(224, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gff07"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4ail")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a38lo")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gff07"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mqq2"]
+atlas = ExtResource("3_smehm")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_717xq"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(128, 96, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gff07"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(64, 48, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s0r8"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(160, 48, 48, 16)
+
+[node name="Player" type="CharacterBody2D" unique_id=511108927 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1385000705]
+z_index = 5
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_gff07")
+animation = &"run"
+autoplay = "idle"
+
+[node name="GunHolder" type="Marker2D" parent="AnimatedSprite2D" unique_id=1780057281]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1114229057]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_gff07")
+
+[node name="Timer" type="Timer" parent="." unique_id=2100121659]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1650433526]
+
+[node name="Main Bar" type="HBoxContainer" parent="CanvasLayer" unique_id=1232423153]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_right = 204.0
+grow_vertical = 0
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0, 1)
+
+[node name="Health_ammo" type="VBoxContainer" parent="CanvasLayer/Main Bar" unique_id=1189988284]
+layout_mode = 2
+
+[node name="Ammo Row" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1750605558]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Health" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1376406952]
+layout_mode = 2
+texture = SubResource("AtlasTexture_3mqq2")
+
+[node name="Health Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1627028907]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="Ammo 2" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=977078955]
+layout_mode = 2
+texture = ExtResource("3_tuyoq")
+
+[node name="Ammo 2 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=2145672511]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="Ammo 1" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=636972741]
+layout_mode = 2
+texture = ExtResource("5_smehm")
+
+[node name="Ammo 1 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=973937461]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="Ammo 3" type="TextureRect" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=210120409]
+layout_mode = 2
+texture = ExtResource("6_ur7pv")
+
+[node name="Ammo 3 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1256527333]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fjrip")
+text = "0"
+
+[node name="health_bar" type="ProgressBar" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1066720018]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+show_percentage = false
+
+[node name="Gun_collection" type="HBoxContainer" parent="CanvasLayer/Main Bar" unique_id=656876387]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="gun_icon_2" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1884571011]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(6, -3)
+texture = SubResource("AtlasTexture_717xq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="gun_icon_1" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=276754507]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_gff07")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="gun_icon_3" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1004349482]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_2s0r8")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
