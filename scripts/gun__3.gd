@@ -10,7 +10,7 @@ const maxBulletCount = 2
 var canShoot = true
 var bulletCount = maxBulletCount
 @export var ammocount = 2
-var fire_cooldown: float = 0.1
+var fire_cooldown: float = 2
 
 @export var gun_number: int = 3
 #This specifies gun ammotype in player
@@ -65,6 +65,7 @@ func shoot():
 		hide()
 		$CanvasLayer.hide()
 		set_process(false)
+		get_tree().get_first_node_in_group("player").update_gun_icons()
 		return
 	
 	await get_tree().create_timer(fire_cooldown).timeout

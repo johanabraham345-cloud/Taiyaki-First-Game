@@ -142,6 +142,7 @@ func equip(weapon_scene: PackedScene, from_inventory: bool = false) -> void:
 	
 	$AnimatedSprite2D/GunHolder.add_child(current_gun)
 	update_ammo_labels()
+	update_gun_icons()
 	
 func take_damage(amount: float) -> void:	
 	health -= amount
@@ -163,6 +164,7 @@ func unequip() -> void:
 	current_gun.queue_free()
 	current_gun = null
 	update_ammo_labels()
+	update_gun_icons()
 	
 func update_ammo_labels() -> void:
 	if not ammo_1_label:
@@ -181,3 +183,21 @@ func update_ammo_labels() -> void:
 	ammo_1_label.text = str(total_1)
 	ammo_2_label.text = str(total_2)
 	ammo_3_label.text = str(total_3)
+
+func update_gun_icons() -> void:
+	var faded = Color(1, 1, 1, 0.4) # Translucentyyy typa color
+	var normal = Color(1, 1, 1, 1) # normal typa color
+	
+	%gun_icon_2.modulate = faded
+	%gun_icon_1.modulate = faded
+	%gun_icon_3.modulate = faded
+	
+	if not is_instance_valid(current_gun) or not current_gun.visible:
+		return
+		
+	if current_gun.gun_number == 1:
+		%gun_icon_1.modulate = normal
+	elif current_gun.gun_number == 2:
+		%gun_icon_2.modulate = normal
+	elif current_gun.gun_number == 3:
+		%gun_icon_3.modulate = normal

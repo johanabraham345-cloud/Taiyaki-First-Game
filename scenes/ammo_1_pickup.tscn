@@ -9,7 +9,8 @@ atlas = ExtResource("2_fd2b7")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_717xq"]
 
 [node name="ammo_1_pickup" type="Area2D" unique_id=368607205]
-collision_mask = 2
+scale = Vector2(0.5, 0.5)
+collision_mask = 3
 script = ExtResource("1_fd2b7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=82195613]

@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://djv2lvmjo75c6" path="res://scripts/gun_pickup__3.gd" id="1_pa3nt"]
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="2_i1722"]
+[ext_resource type="PackedScene" uid="uid://c4tngppip3yaw" path="res://scenes/gun__3.tscn" id="2_jqhpg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
-size = Vector2(39, 16)
+size = Vector2(50, 16)
 
 [node name="GunPickup -3" type="Area2D" unique_id=1870454675]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 3
 script = ExtResource("1_pa3nt")
+weapon_scene = ExtResource("2_jqhpg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1628767550]
 z_index = 1
@@ -18,7 +20,7 @@ region_enabled = true
 region_rect = Rect2(160, 48, 48, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=500774190]
-position = Vector2(-4.5, 0)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_gff07")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

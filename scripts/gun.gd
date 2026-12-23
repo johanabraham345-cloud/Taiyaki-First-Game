@@ -64,6 +64,7 @@ func shoot():
 		hide()
 		$CanvasLayer.hide()
 		set_process(false)
+		get_tree().get_first_node_in_group("player").update_gun_icons() # to hide after ammo finished
 		return
 	
 	await get_tree().create_timer(fire_cooldown).timeout
