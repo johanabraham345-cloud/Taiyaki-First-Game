@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bp2b6uj7ysmkn" path="res://scripts/gun__3.gd" id="1_wxjjj"]
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="2_lqscl"]
-[ext_resource type="AudioStream" uid="uid://beb0bbhpgmt6d" path="res://assets/sounds/gun reload.mp3" id="3_b7tj2"]
-[ext_resource type="AudioStream" uid="uid://cmymqhhnbax7m" path="res://assets/sounds/gun_shot.mp3" id="4_aamit"]
+[ext_resource type="AudioStream" uid="uid://b6an76mf5tejj" path="res://assets/Weapons/Sounds/sniper reload.mp3" id="3_wxjjj"]
+[ext_resource type="AudioStream" uid="uid://dx4oqy47p2l0g" path="res://assets/Weapons/Sounds/sniper initial shot.mp3" id="4_lqscl"]
 [ext_resource type="PackedScene" uid="uid://cgykhhb5blbba" path="res://scenes/bullet_ammo_display_3.tscn" id="5_lcr42"]
+[ext_resource type="AudioStream" uid="uid://bs2urb5taou5o" path="res://assets/Weapons/Sounds/sniper second shot.mp3" id="5_lqscl"]
 
 [node name="Gun -3" type="Node2D" unique_id=23712152]
 script = ExtResource("1_wxjjj")
@@ -21,11 +22,14 @@ region_enabled = true
 region_rect = Rect2(160, 48, 48, 16)
 
 [node name="gun_reload" type="AudioStreamPlayer2D" parent="." unique_id=2082050264]
-stream = ExtResource("3_b7tj2")
+stream = ExtResource("3_wxjjj")
 volume_db = 7.752
 
 [node name="gun_shot" type="AudioStreamPlayer2D" parent="." unique_id=1152526391]
-stream = ExtResource("4_aamit")
+stream = ExtResource("4_lqscl")
+
+[node name="gun_shot2" type="AudioStreamPlayer2D" parent="." unique_id=893702332]
+stream = ExtResource("5_lqscl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1904409813]
 

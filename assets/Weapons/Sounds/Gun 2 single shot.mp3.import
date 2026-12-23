@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dy5mabvvxp2eb"
+path="res://.godot/imported/Gun 2 single shot.mp3-d95217f573b8b2c7f2b7a2f51a282319.mp3str"
+
+[deps]
+
+source_file="res://assets/Weapons/Sounds/Gun 2 single shot.mp3"
+dest_files=["res://.godot/imported/Gun 2 single shot.mp3-d95217f573b8b2c7f2b7a2f51a282319.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

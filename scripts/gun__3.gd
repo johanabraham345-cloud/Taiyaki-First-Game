@@ -6,6 +6,7 @@ const maxBulletCount = 2
 @onready var bullet_ammo_display: HBoxContainer = $CanvasLayer/BulletAmmoDisplay_3
 @onready var gun_reload: AudioStreamPlayer2D = $gun_reload
 @onready var gun_shot: AudioStreamPlayer2D = $gun_shot
+@onready var gun_shot_2: AudioStreamPlayer2D = $gun_shot2
 @export var bullet_scene: PackedScene
 var canShoot = true
 var bulletCount = maxBulletCount
@@ -41,11 +42,15 @@ func _process(delta: float) -> void:
 		#bullet_instance.global_position = muzzle.global_position
 		#bullet_instance.rotation = rotation
 			#shoot()
-	if Input.is_action_just_pressed("shoot") and canShoot and not is_reloading:
+	if Input.is_action_just_pressed("shoot") and not is_reloading:
 		print("Shoot")
 		if bulletCount > 0:
-			shoot()
-			gun_shot.play()
+			if canShoot:
+				if bulletCount == maxBulletCount:
+					gun_shot.play()
+				else:
+					gun_shot_2.play()
+				shoot()
 		elif ammocount > 0:
 			_reload()
 		

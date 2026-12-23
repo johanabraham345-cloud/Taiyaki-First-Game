@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://buyc4pvh2iudk" path="res://scripts/gun__2.gd" id="1_hcfoo"]
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="2_btwda"]
-[ext_resource type="AudioStream" uid="uid://beb0bbhpgmt6d" path="res://assets/sounds/gun reload.mp3" id="3_vwddh"]
-[ext_resource type="AudioStream" uid="uid://cmymqhhnbax7m" path="res://assets/sounds/gun_shot.mp3" id="4_kk11x"]
+[ext_resource type="AudioStream" uid="uid://xhd0p31q20a5" path="res://assets/Weapons/Sounds/gun 2 reload.mp3" id="3_hcfoo"]
+[ext_resource type="AudioStream" uid="uid://dy5mabvvxp2eb" path="res://assets/Weapons/Sounds/Gun 2 single shot.mp3" id="4_btwda"]
 [ext_resource type="PackedScene" uid="uid://dco1ug5jeh5sd" path="res://scenes/bullet_ammo_display_2.tscn" id="5_hcfoo"]
 
 [node name="Gun -2" type="Node2D" unique_id=23712152]
@@ -22,11 +22,12 @@ region_enabled = true
 region_rect = Rect2(128, 96, 32, 16)
 
 [node name="gun_reload" type="AudioStreamPlayer2D" parent="." unique_id=2082050264]
-stream = ExtResource("3_vwddh")
+stream = ExtResource("3_hcfoo")
 volume_db = 7.752
 
 [node name="gun_shot" type="AudioStreamPlayer2D" parent="." unique_id=1152526391]
-stream = ExtResource("4_kk11x")
+stream = ExtResource("4_btwda")
+pitch_scale = 2.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1904409813]
 

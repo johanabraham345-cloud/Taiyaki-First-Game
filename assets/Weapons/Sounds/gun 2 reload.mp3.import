@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://xhd0p31q20a5"
+path="res://.godot/imported/gun 2 reload.mp3-d94a684084c7eb86a52eeb24c040d0c2.mp3str"
+
+[deps]
+
+source_file="res://assets/Weapons/Sounds/gun 2 reload.mp3"
+dest_files=["res://.godot/imported/gun 2 reload.mp3-d94a684084c7eb86a52eeb24c040d0c2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

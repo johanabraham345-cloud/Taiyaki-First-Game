@@ -214,6 +214,13 @@ corner_radius_bottom_left = 6
 atlas = ExtResource("7_fjrip")
 region = Rect2(128, 96, 32, 16)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v2ag"]
+bg_color = Color(0.6, 0.6, 0.6, 0.39607844)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gff07"]
 atlas = ExtResource("7_fjrip")
 region = Rect2(64, 48, 48, 16)
@@ -258,7 +265,7 @@ layout_mode = 2
 
 [node name="Ammo Row" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo" unique_id=1750605558]
 layout_mode = 2
-theme_override_constants/separation = 11
+theme_override_constants/separation = 0
 
 [node name="Ammo1" type="HBoxContainer" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row" unique_id=1469984740]
 layout_mode = 2
@@ -270,6 +277,7 @@ texture = ExtResource("5_smehm")
 
 [node name="Ammo 1 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo1" unique_id=973937461]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
@@ -284,6 +292,7 @@ texture = ExtResource("3_tuyoq")
 
 [node name="Ammo 2 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo2" unique_id=2145672511]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
@@ -298,6 +307,7 @@ texture = ExtResource("6_ur7pv")
 
 [node name="Ammo 3 Label" type="Label" parent="CanvasLayer/Main Bar/Health_ammo/Ammo Row/Ammo3" unique_id=1256527333]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjrip")
 text = "0"
@@ -369,31 +379,102 @@ theme_override_constants/separation = 2
 
 [node name="gun_icon_2" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1884571011]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(6, -3)
 texture = SubResource("AtlasTexture_717xq")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="key" type="PanelContainer" parent="CanvasLayer/Main Bar/Gun_collection/gun_icon_2" unique_id=1759346442]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -26.5
+offset_top = 4.0
+offset_right = -10.5
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3v2ag")
+
+[node name="Label" type="Label" parent="CanvasLayer/Main Bar/Gun_collection/gun_icon_2/key" unique_id=1741632355]
+custom_minimum_size = Vector2(5, 5)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_fjrip")
+theme_override_font_sizes/font_size = 16
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="gun_icon_1" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=276754507]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 texture = SubResource("AtlasTexture_gff07")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="key" type="PanelContainer" parent="CanvasLayer/Main Bar/Gun_collection/gun_icon_1" unique_id=921404060]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -18.0
+offset_top = 4.0
+offset_right = -2.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3v2ag")
+
+[node name="Label" type="Label" parent="CanvasLayer/Main Bar/Gun_collection/gun_icon_1/key" unique_id=794343937]
+custom_minimum_size = Vector2(5, 5)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_fjrip")
+theme_override_font_sizes/font_size = 16
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="gun_icon_3" type="TextureRect" parent="CanvasLayer/Main Bar/Gun_collection" unique_id=1004349482]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 texture = SubResource("AtlasTexture_2s0r8")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="key" type="PanelContainer" parent="CanvasLayer/Main Bar/Gun_collection/gun_icon_3" unique_id=1009231899]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 4.0
+offset_right = 6.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3v2ag")
+
+[node name="Label" type="Label" parent="CanvasLayer/Main Bar/Gun_collection/gun_icon_3/key" unique_id=164686212]
+custom_minimum_size = Vector2(5, 5)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_fjrip")
+theme_override_font_sizes/font_size = 16
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

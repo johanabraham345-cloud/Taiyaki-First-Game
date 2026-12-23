@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bs2urb5taou5o"
+path="res://.godot/imported/sniper second shot.mp3-46c7aad06cec03b3d93bb9632db33dad.mp3str"
+
+[deps]
+
+source_file="res://assets/Weapons/Sounds/sniper second shot.mp3"
+dest_files=["res://.godot/imported/sniper second shot.mp3-46c7aad06cec03b3d93bb9632db33dad.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
