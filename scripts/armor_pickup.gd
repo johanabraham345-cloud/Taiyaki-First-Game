@@ -17,6 +17,7 @@ func appear() -> void:
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		body.get_node("Ammo_Pickup").play() # Ik it says ammo, but who caress
 		print("armor picked up")
 		body.armor += 1
 		queue_free()

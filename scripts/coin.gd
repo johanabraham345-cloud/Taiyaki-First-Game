@@ -19,6 +19,8 @@ func _physics_process(delta: float) -> void:
 		
 		
 func _on_body_entered(body):
-	game_manager.add_point()
-	animation_player.play("pickup")
-	
+	if body.is_in_group("player"):
+		get_tree().current_scene.get_node("Game Manager").add_point()
+		animation_player.play("pickup")
+	elif moving and velocity > 0:
+		moving = false

@@ -17,6 +17,7 @@ func appear() -> void:
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		body.get_node("Ammo_pickup").play() #ik it says ammo, but who cares
 		print("health picked up")
 		body.heal += 1
 		queue_free()

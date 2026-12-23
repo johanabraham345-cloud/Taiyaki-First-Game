@@ -1,5 +1,5 @@
 extends Node2D
-
+const COIN = preload("res://scenes/coin.tscn")
 const SPEED = 60
 var direction = 1
 @export var health: float = 3
@@ -27,6 +27,7 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		await get_tree().create_timer(0.1).timeout
 		modulate = Color.WHITE
 		if health <= 0:
+			drop_coin()
 			queue_free()
 
 	elif body.is_in_group("player"):
@@ -36,3 +37,9 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			body.create_tween().tween_property(body,"modulate", Color.WHITE, 0.2)
 			print("player health", body.health)
 			await get_tree().create_timer(attack).timeout # time between each damage drom enemy
+
+func drop_coin() -> void:
+	var coin = COIN.instantiate()
+	coin.position = position
+	get_parent().add_child.call_deferred(coin)
+	coin.drop()

@@ -97,7 +97,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gff07"]
-radius = 4.0
+radius = 6.0
 
 [sub_resource type="Animation" id="Animation_11l1o"]
 length = 0.001
@@ -198,10 +198,8 @@ _data = {
 }
 
 [node name="Coin" type="Area2D" unique_id=1605023727]
-collision_mask = 2
+collision_mask = 3
 script = ExtResource("1_i64fm")
-pop_speed = null
-gravity_1 = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=942724156]
 position = Vector2(-1, 0)

@@ -21,7 +21,7 @@ offset_left = -112.0
 offset_bottom = 32.0
 grow_horizontal = 0
 scale = Vector2(4, 4)
-pivot_offset = Vector2(112, 0)
+pivot_offset = Vector2(126, 0)
 theme_override_constants/separation = 25
 script = ExtResource("1_tgai4")
 
@@ -73,4 +73,4 @@ layout_mode = 2
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_tgai4")
 theme_override_font_sizes/font_size = 16
-text = "4"
+text = "40"

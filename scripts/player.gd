@@ -223,8 +223,7 @@ func update_ammo_labels() -> void:
 	ammo_1_label.text = str(total_1)
 	ammo_2_label.text = str(total_2)
 	ammo_3_label.text = str(total_3)
-	ammo_3_label.text = current_gun.bulletCount
-
+	
 func update_gun_icons() -> void:
 	var faded = Color(1, 1, 1, 0.4) # Translucentyyy typa color
 	var normal = Color(1, 1, 1, 1) # normal typa color

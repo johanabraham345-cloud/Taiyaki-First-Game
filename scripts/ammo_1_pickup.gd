@@ -1,4 +1,8 @@
 extends Area2D
+@export var gravity_1: float = 600
+@export var pop_speed: float = 200
+var velocity = 0
+var moving: bool = false
 
 func _ready() -> void:
 	hide()
@@ -8,9 +12,11 @@ func appear() -> void:
 	print("appear")
 	show()
 	set_deferred("monitoring", true)
-	
+	velocity = -pop_speed
+	moving = true
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		body.get_node("Ammo_Pickup").play()
 		print("ammo type 1 picked up")
 		var gun = body.current_gun       ## THIS IS FOR making sure if we pick up a ammo using a gun, it gets added to ammo unlike the previous version
 		if is_instance_valid(gun) and gun.gun_number == 1:
@@ -20,5 +26,11 @@ func _on_body_entered(body: Node2D) -> void:
 		else:
 			body.ammo_1 += 4
 		queue_free()
-		
-	
+	elif moving and velocity > 0:
+			moving = false
+			
+func _physics_process(delta: float) -> void:
+	if not moving:
+		return
+	velocity += gravity_1 * delta
+	position.y += velocity * delta

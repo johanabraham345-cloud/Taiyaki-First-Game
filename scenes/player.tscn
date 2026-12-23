@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dmb81rn21l6py" path="res://assets/Weapons/1.png" id="7_fjrip"]
 [ext_resource type="Texture2D" uid="uid://cmunb3mk2u2c2" path="res://assets/Weapons/health-armor 32px.png" id="8_ur7pv"]
 [ext_resource type="FontFile" uid="uid://dui4ohdurq0tb" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="9_y4r1p"]
+[ext_resource type="AudioStream" uid="uid://b5rrnt2fmpv5p" path="res://assets/Weapons/Sounds/Ammo Pickup.mp3" id="11_d2wvv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -478,5 +479,8 @@ theme_override_font_sizes/font_size = 16
 text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Ammo_Pickup" type="AudioStreamPlayer2D" parent="." unique_id=1894107503]
+stream = ExtResource("11_d2wvv")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

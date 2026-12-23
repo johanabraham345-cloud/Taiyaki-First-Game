@@ -13,7 +13,7 @@ var player: Node2D
 var is_chasing: bool = false
 var float_timer: float = 0
 var start_position: Vector2
-
+const COIN = preload("res://scenes/coin.tscn")
 func _ready() -> void:
 	start_position = global_position
 	player = get_tree().get_first_node_in_group("player")
@@ -101,6 +101,7 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		await get_tree().create_timer(0.1).timeout
 		modulate = Color.WHITE
 		if health <= 0:
+			drop_coin()
 			queue_free()
 			
 	elif body.is_in_group("player"):
@@ -121,3 +122,9 @@ func take_damage(amount: float) -> void:
 	
 	if health <= 0:
 		queue_free()
+
+func drop_coin() -> void:
+	var coin = COIN.instantiate()
+	coin.position = position
+	get_parent().add_child.call_deferred(coin)
+	coin.drop()
