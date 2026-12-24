@@ -1,7 +1,7 @@
 extends CharacterBody2D
-
+var start_pos: Vector2
 const COIN = preload("res://scenes/coin.tscn")
-
+@export var nav_region: NavigationRegion2D
 @export var speed: float = 80
 @export var health: float = 8
 @export var damage: float = 2
@@ -12,11 +12,19 @@ var player: Node2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
-
+	start_pos = global_position
+	
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
-	nav_agent.target_position = player.global_position
+	var map = nav_agent.get_navigation_map()
+	var closest = NavigationServer2D.map_get_closest_point(map, player.global_position)
+	var player_inside = NavigationServer2D.region_owns_point(nav_region.get_rid(), player.global_position) and player.global_position.distance_to(closest) < 16 # no idea how ts works
+	#var player_inside = NavigationServer2D.region_owns_point(nav_region.get_rid(), player.global_position)
+	if player_inside:
+		nav_agent.target_position = player.global_position
+	else:
+		nav_agent.target_position = start_pos
 	if nav_agent.is_navigation_finished():
 		velocity = Vector2.ZERO
 	else:

@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://dahlfv2xkke18"]
 
-[ext_resource type="Texture2D" uid="uid://dymw1t3fibkav" path="res://assets/sprites/Enemy.png" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://cpmd3xj3ti127" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://tsrgagvxuhx8" path="res://assets/sprites/enemy updated.png" id="2_md0e3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
 radius = 24.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
 size = Vector2(58, 50)
+
+[sub_resource type="Gradient" id="Gradient_md0e3"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_717xq"]
+gradient = SubResource("Gradient_md0e3")
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1428463429 groups=["enemy"]]
 scale = Vector2(0.3, 0.3)
@@ -16,7 +22,8 @@ motion_mode = 1
 script = ExtResource("1_md0e3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1503627108]
-texture = ExtResource("1_7p1mj")
+light_mask = 2
+texture = ExtResource("2_md0e3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1035980319]
 shape = SubResource("CircleShape2D_md0e3")
@@ -31,5 +38,9 @@ collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=852934796]
 shape = SubResource("RectangleShape2D_md0e3")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2017838153]
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_717xq")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

@@ -27,14 +27,14 @@ var armor_strength: float = 0:
 var gun_scene_1: PackedScene
 var gun_scene_2: PackedScene
 var gun_scene_3: PackedScene
-var armor: int = 15:
+var armor: int = 1:
 	set(value):
 		armor = value
 		if armor_label:
 			armor_label.text = str(armor)
 			
 @export var armor_prot: float = 10
-var heal: int = 15:
+var heal: int = 1:
 	set(value):
 		heal = value
 		if health_label:
