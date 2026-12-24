@@ -15,7 +15,7 @@ scale = Vector2(0.5, 0.5)
 collision_mask = 3
 script = ExtResource("1_gmml3")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1538107474]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1538107474]
 texture = SubResource("AtlasTexture_0s5vt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543157392]

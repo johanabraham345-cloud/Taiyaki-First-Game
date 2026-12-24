@@ -1,22 +1,35 @@
 [gd_scene format=3 uid="uid://dahlfv2xkke18"]
 
 [ext_resource type="Texture2D" uid="uid://dymw1t3fibkav" path="res://assets/sprites/Enemy.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://cpmd3xj3ti127" path="res://scripts/enemy.gd" id="1_md0e3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
-size = Vector2(52, 44)
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(58, 50)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1428463429 groups=["enemy"]]
+scale = Vector2(0.3, 0.3)
 collision_layer = 8
 motion_mode = 1
+script = ExtResource("1_md0e3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1503627108]
 texture = ExtResource("1_7p1mj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1035980319]
-shape = SubResource("RectangleShape2D_gff07")
+shape = SubResource("CircleShape2D_md0e3")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1236498867]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1062886607]
+collision_layer = 0
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=852934796]
+shape = SubResource("RectangleShape2D_md0e3")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

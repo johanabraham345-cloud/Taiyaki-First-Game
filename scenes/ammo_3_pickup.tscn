@@ -12,7 +12,7 @@ size = Vector2(20, 21)
 [node name="ammo_3_pickup" type="Area2D" unique_id=368607205]
 position = Vector2(3, -3)
 scale = Vector2(0.5, 0.5)
-collision_mask = 2
+collision_mask = 3
 script = ExtResource("1_n2qcm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=515828802]

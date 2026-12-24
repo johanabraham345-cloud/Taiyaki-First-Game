@@ -1,5 +1,6 @@
 extends CharacterBody2D
-
+@onready var camera: Camera2D = $Camera2D
+var shake_cam: float = 0.0
 @onready var timer: Timer = $Timer
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
@@ -10,6 +11,7 @@ const JUMP_VELOCITY = -300.0
 @onready var ammo_3_label: Label = %"Ammo 3 Label"
 @onready var health_label: Label = %"Health Label"
 @onready var armor_label: Label = %"Armor Label"
+@onready var damage_sound: AudioStreamPlayer2D = $damage
 
 
 var mag_1: int = 0
@@ -25,14 +27,14 @@ var armor_strength: float = 0:
 var gun_scene_1: PackedScene
 var gun_scene_2: PackedScene
 var gun_scene_3: PackedScene
-var armor: int = 0:
+var armor: int = 15:
 	set(value):
 		armor = value
 		if armor_label:
 			armor_label.text = str(armor)
 			
 @export var armor_prot: float = 10
-var heal: int = 0:
+var heal: int = 15:
 	set(value):
 		heal = value
 		if health_label:
@@ -44,6 +46,9 @@ var heal: int = 0:
 @export var health: float = 10:
 	set(value):
 		var damage = health - value
+		if damage > 0 and armor_strength == 0:
+			shake(4)
+			damage_sound.play()
 		if damage > 0 and armor_strength > 0:
 			var absorbed = min(damage, armor_strength)
 			armor_strength -= absorbed
@@ -88,7 +93,9 @@ func _on_timer_timeout() -> void:
 	get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
-	
+	if shake_cam > 0:
+		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_cam
+		shake_cam = move_toward(shake_cam, 0, 30 * delta)
 	if Input.is_action_just_pressed("gun_1") and gun_scene_1:
 		toggle_gun(1, gun_scene_1)
 	if Input.is_action_just_pressed("gun_2") and gun_scene_2:
@@ -244,3 +251,6 @@ func update_gun_icons() -> void:
 
 func heal_player() -> void:
 	health = min(health + heal_amount, health_bar.max_value)
+
+func shake(strength: float) -> void:
+	shake_cam = strength

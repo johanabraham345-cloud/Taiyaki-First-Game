@@ -10,6 +10,9 @@ var moving: bool = false
 func drop() -> void:
 	velocity = -pop_speed
 	moving = true
+	
+func _ready() -> void:
+	start_bob()
 
 func _physics_process(delta: float) -> void:
 	if not moving:
@@ -24,3 +27,9 @@ func _on_body_entered(body):
 		animation_player.play("pickup")
 	elif moving and velocity > 0:
 		moving = false
+		start_bob() # for cool looking shi
+
+func start_bob() -> void:
+	var tween = create_tween().set_loops()
+	tween.tween_property($AnimatedSprite2D, "position:y", -3, 0.5)
+	tween.tween_property($AnimatedSprite2D, "position:y", 0, 0.5)

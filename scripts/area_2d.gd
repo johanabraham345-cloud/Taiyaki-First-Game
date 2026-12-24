@@ -18,4 +18,3 @@ func _physics_process(delta: float) -> void:
 		if target.has_method("take_damage"):
 			target.take_damage(damage_per_tick)
 		
-	

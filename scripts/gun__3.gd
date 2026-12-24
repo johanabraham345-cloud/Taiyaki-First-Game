@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 				shoot()
 		elif ammocount > 0:
 			_reload()
-		
+
 func shoot():
 	canShoot = false
 	var bullet_instance = BULLET.instantiate()

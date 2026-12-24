@@ -31,9 +31,16 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 	elif moving and velocity > 0:
 		moving = false
+		start_blob()
 	
 func _physics_process(delta: float) -> void:
 	if not moving:
 		return
 	velocity += gravity_1 * delta
 	position.y += velocity * delta
+
+
+func start_blob() -> void:
+	var tween = create_tween().set_loops()
+	tween.tween_property($Sprite2D, "position:y", -3, 0.5)
+	tween.tween_property($Sprite2D, "position:y", 0, 0.5)
