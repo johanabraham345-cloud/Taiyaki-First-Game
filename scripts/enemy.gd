@@ -7,6 +7,8 @@ const COIN = preload("res://scenes/coin.tscn")
 @export var damage: float = 2
 @export var attack: float = 0.5
 
+@export var target_offset: Vector2 = Vector2.ZERO
+@export var close_distance: float = 100# this is to make them go for player when close
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 var player: Node2D
 
@@ -14,17 +16,22 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	start_pos = global_position
 	
+	
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	var map = nav_agent.get_navigation_map()
 	var closest = NavigationServer2D.map_get_closest_point(map, player.global_position)
-	var player_inside = NavigationServer2D.region_owns_point(nav_region.get_rid(), player.global_position) and player.global_position.distance_to(closest) < 16 # no idea how ts works
-	#var player_inside = NavigationServer2D.region_owns_point(nav_region.get_rid(), player.global_position)
+	var player_inside = NavigationServer2D.region_owns_point(nav_region.get_rid(), player.global_position) and player.global_position.distance_to(closest) < 16
+
 	if player_inside:
-		nav_agent.target_position = player.global_position
+		if global_position.distance_to(player.global_position) > close_distance:
+			nav_agent.target_position = player.global_position + target_offset
+		else:
+			nav_agent.target_position = player.global_position
 	else:
 		nav_agent.target_position = start_pos
+		
 	if nav_agent.is_navigation_finished():
 		velocity = Vector2.ZERO
 	else:
