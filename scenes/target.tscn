@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://e3g4iyf0ngq0"]
+
+[ext_resource type="Script" uid="uid://ykq6djtfdvkm" path="res://scripts/target.gd" id="1_b37e2"]
+[ext_resource type="Texture2D" uid="uid://c81gikih2lkbj" path="res://assets/sprites/target.png" id="2_nlbrr"]
+[ext_resource type="Texture2D" uid="uid://ct4sk3r0he8ry" path="res://assets/sprites/Target Block.png" id="3_kuto0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlbrr"]
+size = Vector2(64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2x57b"]
+atlas = ExtResource("3_kuto0")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bu876"]
+atlas = ExtResource("3_kuto0")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqed2"]
+atlas = ExtResource("3_kuto0")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkedl"]
+atlas = ExtResource("3_kuto0")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q84j"]
+atlas = ExtResource("3_kuto0")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rb15a"]
+atlas = ExtResource("3_kuto0")
+region = Rect2(0, 640, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_717xq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2x57b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bu876")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqed2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkedl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q84j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rb15a")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 5.0
+}]
+
+[node name="Target" type="Area2D" unique_id=904241498]
+scale = Vector2(0.15, 0.15)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_b37e2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=55382437]
+shape = SubResource("RectangleShape2D_nlbrr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805574497]
+texture = ExtResource("2_nlbrr")
+
+[node name="Hit" type="AnimatedSprite2D" parent="." unique_id=1295269182]
+visible = false
+sprite_frames = SubResource("SpriteFrames_717xq")
+animation = &"hit"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

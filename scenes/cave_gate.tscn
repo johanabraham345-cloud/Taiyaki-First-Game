@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dglgxxdpee7s"]
+
+[ext_resource type="Script" uid="uid://30yrmsim8cj8" path="res://scripts/cave_gate.gd" id="1_eucyh"]
+[ext_resource type="Texture2D" uid="uid://bwjonifi03oa6" path="res://assets/sprites/world_tileset.png" id="2_r3r55"]
+[ext_resource type="AudioStream" uid="uid://dls5ba3kvp4p6" path="res://assets/sounds/gate_open.mp3" id="3_r3r55"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
+size = Vector2(32, 7)
+
+[node name="cave_gate" type="StaticBody2D" unique_id=793322195]
+script = ExtResource("1_eucyh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1733866995]
+position = Vector2(16, 0)
+texture = ExtResource("2_r3r55")
+region_enabled = true
+region_rect = Rect2(160, 16, 16, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1765322258]
+texture = ExtResource("2_r3r55")
+region_enabled = true
+region_rect = Rect2(160, 16, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1770299755]
+position = Vector2(8, -2.5)
+shape = SubResource("RectangleShape2D_gff07")
+
+[node name="gate_open" type="AudioStreamPlayer2D" parent="." unique_id=1277149079]
+stream = ExtResource("3_r3r55")
