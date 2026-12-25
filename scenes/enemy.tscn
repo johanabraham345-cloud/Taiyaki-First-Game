@@ -18,6 +18,7 @@ gradient = SubResource("Gradient_md0e3")
 [node name="Enemy" type="CharacterBody2D" unique_id=1428463429 groups=["enemy"]]
 scale = Vector2(0.3, 0.3)
 collision_layer = 8
+collision_mask = 9
 motion_mode = 1
 script = ExtResource("1_md0e3")
 

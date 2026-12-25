@@ -2,7 +2,7 @@ extends CharacterBody2D
 var start_pos: Vector2
 const COIN = preload("res://scenes/coin.tscn")
 @export var nav_region: NavigationRegion2D
-@export var speed: float = 80
+@export var speed: float = 90
 @export var health: float = 8
 @export var damage: float = 2
 @export var attack: float = 0.5

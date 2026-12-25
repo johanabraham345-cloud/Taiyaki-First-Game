@@ -8,7 +8,13 @@ func target_hit() -> void:
 	hits += 1
 	if hits >= targets_needed:
 		$gate_open.play()
-		await $gate_open.finished
-		queue_free()
+		var tween = create_tween()
+		tween.tween_property(self, "position:x", position.x - 32, 1)
 		
 	
+
+
+func _on_collision_shape_2d_2_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		var tween = create_tween()
+		tween.tween_property(self, "position:x", position.x + 32, 1)

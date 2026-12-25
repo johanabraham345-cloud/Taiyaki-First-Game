@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
 size = Vector2(32, 7)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_717xq"]
+size = Vector2(40, 4)
+
 [node name="cave_gate" type="StaticBody2D" unique_id=793322195]
 script = ExtResource("1_eucyh")
 
@@ -27,3 +30,13 @@ shape = SubResource("RectangleShape2D_gff07")
 
 [node name="gate_open" type="AudioStreamPlayer2D" parent="." unique_id=1277149079]
 stream = ExtResource("3_r3r55")
+
+[node name="Close" type="Area2D" parent="." unique_id=12560973]
+position = Vector2(8, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Close" unique_id=1556760987]
+position = Vector2(35, 0)
+shape = SubResource("RectangleShape2D_717xq")
+
+[connection signal="body_entered" from="Close" to="." method="_on_collision_shape_2d_2_body_entered"]

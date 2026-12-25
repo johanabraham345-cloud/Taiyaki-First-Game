@@ -46,7 +46,8 @@ size = Vector2(10, 12)
 size = Vector2(12, 14)
 
 [node name="flying slime" type="CharacterBody2D" unique_id=1679568111 groups=["enemy"]]
-collision_layer = 8
+collision_layer = 32
+collision_mask = 49
 motion_mode = 1
 script = ExtResource("1_pttqg")
 

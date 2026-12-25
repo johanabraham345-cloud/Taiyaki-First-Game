@@ -12,7 +12,7 @@ size = Vector2(8.2, 3)
 [node name="Bullet_2" type="RigidBody2D" unique_id=1254697445 groups=["bullets"]]
 position = Vector2(-5, 3)
 collision_layer = 4
-collision_mask = 13
+collision_mask = 45
 physics_material_override = SubResource("PhysicsMaterial_gff07")
 gravity_scale = 0.0
 can_sleep = false
