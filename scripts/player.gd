@@ -3,6 +3,8 @@ extends CharacterBody2D
 var shake_cam: float = 0.0
 @onready var timer: Timer = $Timer
 const SPEED = 130.0
+
+var in_cart: bool = false
 const JUMP_VELOCITY = -300.0
 @onready var armor_bar: ProgressBar = $"CanvasLayer/Main Bar/Health_ammo/ArmorBar"
 @onready var health_bar: ProgressBar = %health_bar      # BOTTOM LEFT STUFF
@@ -118,7 +120,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	var direction := Input.get_axis("move_left", "move_right")
-	
+	if in_cart:
+		direction = 0
+		
 	if direction > 0:
 		animated_sprite_2d.flip_h = false
 	elif direction < 0:
