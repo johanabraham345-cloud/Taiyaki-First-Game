@@ -47,7 +47,7 @@ Backround music - https://www.youtube.com/watch?v=0FCvzsVlXpQ ( MEGALOVANIA ) <b
 
 
 **Tutorials watched**<br>
-I am not very familiar with Godot, so i did watch a few tutorials just to get the idea
+I am not very familiar with Godot, so i did watch a few tutorials just to get the idea<br>
 Here are a few of them:
 
 https://www.youtube.com/watch?v=LOhfqjmasi0 - Brackeys <br>
