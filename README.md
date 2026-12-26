@@ -45,6 +45,9 @@ https://fightswithbears.itch.io/2d-health-and-ammo-pickups - Ammo's , Health, Ar
 Most music assets were custom made using audio from the internet and editting them to match the objects timings
 Backround music - https://www.youtube.com/watch?v=0FCvzsVlXpQ ( MEGALOVANIA ) <br>
 
+**AI USE** <br>
+I havent used AI for coding, but i did use it to fighure out some errors that occured<br>
+To be precise only a few errors from - The minecart riding motion, guns equipping, pathfinding enemy polygon
 
 **Tutorials watched**<br>
 I am not very familiar with Godot, so i did watch a few tutorials just to get the idea<br>
