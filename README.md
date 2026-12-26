@@ -1,29 +1,29 @@
-**Knight Run**
-The journey of a Knight in search of a treasure
+**Knight Run**<br>
+The journey of a Knight in search of a treasure<br>
 ( Still work in progress, not finished yet )
 
 Itch.io - https://johan-abraham.itch.io/knight-run
 
-The game contains different islands that you have to go through facing different enemies in order to reach the end
+The game contains different islands that you have to go through facing different enemies in order to reach the end<br>
 In each island, you will recieve powerup drops which could include - Ammo's, Health, Armor, and Gun's
 
-**Controls:**
-Move: A / D or ← →
-Jump: Space / W / ↑
-Shoot: Left mouse button
-Aim: Mouse
-Equip guns: 1, 2, 3
-Heal: Q
+**Controls:**<br>
+Move: A / D or ← →<br>
+Jump: Space / W / ↑<br>
+Shoot: Left mouse button<br>
+Aim: Mouse<br>
+Equip guns: 1, 2, 3<br>
+Heal: Q<br>
 Armor: R
 
-**Guns:**
-Has 3 types of guns
-Each has its own settings for shooting , reload, sound, speed etc
+**Guns:** <br>
+Has 3 types of guns<br>
+Each has its own settings for shooting , reload, sound, speed etc<br>
 Equipable using the controls
 
-**Power ups:**
-Ammo 1, Ammo 2, Ammo 3 - For each guns with different quantity of bullets
-Health - Gives you 50% health increase
+**Power ups:** <br>
+Ammo 1, Ammo 2, Ammo 3 - For each guns with different quantity of bullets<br>
+Health - Gives you 50% health increase<br>
 Armor - Gives you an extra 8 damage protection
 
 Few pictures of the game:
@@ -45,7 +45,9 @@ https://fightswithbears.itch.io/2d-health-and-ammo-pickups - Ammo's , Health, Ar
 Most music assets were custom made using audio from the internet and editting them to match the objects timings
 Backround music - https://www.youtube.com/watch?v=0FCvzsVlXpQ ( MEGALOVANIA ) <br>
 
-I am not very familiar with Godot, so i did watch quite a lot of tutorials to get the idea
+
+**Tutorials watched**<br>
+I am not very familiar with Godot, so i did watch a few tutorials just to get the idea
 Here are a few of them:
 
 https://www.youtube.com/watch?v=LOhfqjmasi0 - Brackeys <br>
@@ -54,4 +56,4 @@ https://www.youtube.com/watch?v=KlFzyb8T6LU - Gwizz <br>
 https://www.youtube.com/watch?v=znN76Cq1H-U - Godot Knowledge Hub <br>
 https://www.youtube.com/watch?v=Lt9YdQ6Ztm4 - DevWorm 
 
-Have Fun playing, :D
+Have fun playing :D
