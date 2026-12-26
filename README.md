@@ -1,4 +1,4 @@
-**Knight Run **
+**Knight Run**
 The journey of a Knight in search of a treasure
 ( Still work in progress, not finished yet )
 
@@ -38,18 +38,20 @@ Few pictures of the game:
 
 **Credits and link to Assets:**
 
-https://brackeysgames.itch.io/brackeys-platformer-bundle - Overall tilemaps, sprites, animations
-https://vladpenn.itch.io/weapon - Guns
-https://fightswithbears.itch.io/2d-health-and-ammo-pickups - Ammo's , Health, Armor
+https://brackeysgames.itch.io/brackeys-platformer-bundle - Overall tilemaps, sprites, animations <br>
+https://vladpenn.itch.io/weapon - Guns <br>
+https://fightswithbears.itch.io/2d-health-and-ammo-pickups - Ammo's , Health, Armor 
 
 Most music assets were custom made using audio from the internet and editting them to match the objects timings
-Backround music - https://www.youtube.com/watch?v=0FCvzsVlXpQ ( MEGALOVANIA )
+Backround music - https://www.youtube.com/watch?v=0FCvzsVlXpQ ( MEGALOVANIA ) <br>
 
 I am not very familiar with Godot, so i did watch quite a lot of tutorials to get the idea
 Here are a few of them:
 
-https://www.youtube.com/watch?v=LOhfqjmasi0 - Brackeys 
-https://www.youtube.com/watch?v=d8a5xaxSWks - GameStick
-https://www.youtube.com/watch?v=KlFzyb8T6LU - Gwizz
-https://www.youtube.com/watch?v=znN76Cq1H-U - Godot Knowledge Hub
-https://www.youtube.com/watch?v=Lt9YdQ6Ztm4 - DevWorm
+https://www.youtube.com/watch?v=LOhfqjmasi0 - Brackeys <br>
+https://www.youtube.com/watch?v=d8a5xaxSWks - GameStick <br>
+https://www.youtube.com/watch?v=KlFzyb8T6LU - Gwizz <br>
+https://www.youtube.com/watch?v=znN76Cq1H-U - Godot Knowledge Hub <br>
+https://www.youtube.com/watch?v=Lt9YdQ6Ztm4 - DevWorm 
+
+Have Fun playing, :D
