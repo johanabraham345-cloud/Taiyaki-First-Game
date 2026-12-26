@@ -111,6 +111,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("armor") and armor > 0:
 		armor_strength = armor_prot
 		armor -= 1
+	if in_cart:
+		velocity = Vector2.ZERO
+		var d = Input.get_axis("move_left", "move_right")
+		if d != 0:
+			animated_sprite_2d.flip_h = d < 0
+		animated_sprite_2d.play("run" if d != 0 else "idle")
+		return
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
