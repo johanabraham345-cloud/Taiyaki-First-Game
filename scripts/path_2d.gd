@@ -1,5 +1,5 @@
 extends Path2D
-
+@export var half_length: float = 13
 @export var speed: float = 250
 var moving: float = 0
 @onready var cart: AnimatableBody2D = $PathFollow2D/Cart
@@ -52,7 +52,10 @@ func _physics_process(delta: float) -> void:
 		follow.progress += moving * 0.5 * delta
 	else:
 		follow.progress += moving * delta
-
+	
+	var back = curve.sample_baked(follow.progress - half_length)
+	var front = curve.sample_baked(follow.progress + half_length)
+	follow.rotation = (front - back).angle()
 	if seated:
 		player.global_position = cart.to_global(Vector2(local_x, floor_y))
 		player.rotation = follow.rotation
