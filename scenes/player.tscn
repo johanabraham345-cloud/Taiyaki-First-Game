@@ -233,6 +233,8 @@ region = Rect2(160, 48, 48, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=511108927 groups=["player"]]
 collision_layer = 2
+floor_max_angle = 0.9599311
+platform_on_leave = 2
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1385000705]

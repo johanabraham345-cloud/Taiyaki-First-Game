@@ -1,5 +1,8 @@
 extends Path2D
 
+@export var fence_right: float = 31
+@export var fence_left: float = 15
+
 @export var speed: float = 250
 var moving: float = 0
 @onready var cart: AnimatableBody2D = $PathFollow2D/Cart
@@ -16,8 +19,8 @@ func _physics_process(delta: float) -> void:
 	var dir = Input.get_axis("move_left", "move_right")
 	if dir == 0 or sign(dir) != sign(moving):
 		moving = 0
-	if not player.is_on_floor():
-		moving = 0
+	if abs(moving) == speed and not cart.get_node("Seat").overlaps_body(player):
+		moving = 0    
 	#if dir > 0:  #test script to cehck
 	if dir > 0 and cart.get_node("Right2").overlaps_body(player):
 	#	follow.progress += speed * delta
@@ -31,8 +34,16 @@ func _physics_process(delta: float) -> void:
 	if dir > 0 and cart.get_node("Push Left2").overlaps_body(player):
 	#	follow.progress += push_speed * delta		
 		moving = push_speed
-	
-	follow.progress += moving * delta
+	print(moving)
+	if abs(follow.rotation) > 0.2:
+		follow.progress += moving * 0.5 * delta # no idea how, but works
+	else:
+		follow.progress += moving * delta
+
+	if cart.get_node("Seat").overlaps_body(player) and not Input.is_action_pressed("jump"):
+		player.up_direction = Vector2.UP.rotated(follow.rotation)
+	else:
+		player.up_direction = Vector2.UP
 func _on_seat_body_entered(_body) -> void:
 	ui.show()
 	
