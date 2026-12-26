@@ -53,6 +53,7 @@ func take_damage(amount: float) -> void:
 	create_tween().tween_property(self, "modulate", Color.WHITE, 0.2)
 	if health <= 0:
 		drop_coin()
+		drop_coin()
 		queue_free()
 
 func drop_coin() -> void:

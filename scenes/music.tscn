@@ -2,7 +2,8 @@
 
 [ext_resource type="AudioStream" uid="uid://kw34v4qf2a5n" path="res://assets/music/MEGALOVANIA.mp3" id="1_05ggv"]
 
-[node name="Music" type="AudioStreamPlayer2D" unique_id=635531289]
+[node name="Music" type="AudioStreamPlayer" unique_id=847949844]
 stream = ExtResource("1_05ggv")
+volume_db = -9.905
 autoplay = true
 bus = &"Music"

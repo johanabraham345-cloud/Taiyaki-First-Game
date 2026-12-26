@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 			moving = push_speed
 
 	if abs(follow.rotation) > 0.2:
-		follow.progress += moving * 0.5 * delta
+		follow.progress += moving * 0.7 * delta
 	else:
 		follow.progress += moving * delta
 	
