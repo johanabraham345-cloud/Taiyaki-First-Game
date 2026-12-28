@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ckvvbj2pbl3cw"]
+
+[ext_resource type="Script" uid="uid://c442l5qeaomyt" path="res://scripts/sign.gd" id="1_kd50q"]
+[ext_resource type="Texture2D" uid="uid://bwjonifi03oa6" path="res://assets/sprites/world_tileset.png" id="1_shbub"]
+[ext_resource type="FontFile" uid="uid://q76mcki5e3hu" path="res://assets/fonts/PixelOperator8.ttf" id="3_8yyji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gff07"]
+size = Vector2(14, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8yyji"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.2509804, 0.2509804, 0.2509804, 0.6745098)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="sign" type="Area2D" unique_id=290801512]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_kd50q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=128092553]
+texture = ExtResource("1_shbub")
+region_enabled = true
+region_rect = Rect2(128, 48, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=66989789]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_gff07")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=584620542]
+anchors_preset = -1
+offset_left = -17.5
+offset_top = -19.0
+offset_right = 49.5
+offset_bottom = 3.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8yyji")
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=2029196456]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_8yyji")
+theme_override_font_sizes/font_size = 12
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

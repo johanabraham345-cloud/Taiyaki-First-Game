@@ -106,6 +106,7 @@ func _physics_process(delta: float) -> void:
 		toggle_gun(3, gun_scene_3)
 	if Input.is_action_just_pressed("heal") and heal > 0:
 		heal_player()
+		$Heal.play()
 		heal -= 1
 		print("Healed player, health =", health)
 	if Input.is_action_just_pressed("armor") and armor > 0:

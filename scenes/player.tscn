@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://dui4ohdurq0tb" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="9_y4r1p"]
 [ext_resource type="AudioStream" uid="uid://b5rrnt2fmpv5p" path="res://assets/Weapons/Sounds/Ammo Pickup.mp3" id="11_d2wvv"]
 [ext_resource type="AudioStream" uid="uid://ch2rsge41e5pj" path="res://assets/Weapons/Sounds/damage.mp3" id="12_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://bvj7ty7g33pdc" path="res://assets/sounds/heal.mp3" id="13_jej6c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -491,5 +492,8 @@ volume_db = -10.0
 
 [node name="damage" type="AudioStreamPlayer2D" parent="." unique_id=1669461680]
 stream = ExtResource("12_3v2ag")
+
+[node name="Heal" type="AudioStreamPlayer2D" parent="." unique_id=1728750744]
+stream = ExtResource("13_jej6c")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

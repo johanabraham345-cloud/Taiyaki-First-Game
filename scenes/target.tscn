@@ -57,6 +57,17 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_pn638"]
+colors = PackedColorArray(0.68964577, 0.6813421, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nlbrr"]
+gradient = SubResource("Gradient_pn638")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="Target" type="Area2D" unique_id=904241498]
 scale = Vector2(0.15, 0.15)
 collision_layer = 0
@@ -73,5 +84,9 @@ texture = ExtResource("2_nlbrr")
 visible = false
 sprite_frames = SubResource("SpriteFrames_717xq")
 animation = &"hit"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=416216380]
+energy = 1.1
+texture = SubResource("GradientTexture2D_nlbrr")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
