@@ -20,10 +20,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
-	var map = nav_agent.get_navigation_map()
-	var closest = NavigationServer2D.map_get_closest_point(map, player.global_position)
-	var player_inside = NavigationServer2D.region_owns_point(nav_region.get_rid(), player.global_position) and player.global_position.distance_to(closest) < 16
-
+	var outline = nav_region.navigation_polygon.get_outline(0)
+	var player_inside = Geometry2D.is_point_in_polygon(nav_region.to_local(player.global_position), outline)
+	
 	if player_inside:
 		if global_position.distance_to(player.global_position) > close_distance:
 			nav_agent.target_position = player.global_position + target_offset

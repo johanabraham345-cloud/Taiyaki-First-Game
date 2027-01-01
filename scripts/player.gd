@@ -3,7 +3,9 @@ extends CharacterBody2D
 var shake_cam: float = 0.0
 @onready var timer: Timer = $Timer
 const SPEED = 130.0
-
+const KNIFE = preload("res://scenes/throwing_knives.tscn")
+var has_knife: bool = false
+@export var knife_speed: float = 400
 var in_cart: bool = false
 const JUMP_VELOCITY = -300.0
 @onready var armor_bar: ProgressBar = $"CanvasLayer/Main Bar/Health_ammo/ArmorBar"
@@ -104,6 +106,8 @@ func _physics_process(delta: float) -> void:
 		toggle_gun(2, gun_scene_2)
 	if Input.is_action_just_pressed("gun_3") and gun_scene_3:
 		toggle_gun(3, gun_scene_3)
+	if Input.is_action_just_pressed("throw") and has_knife:
+		throw_knife()
 	if Input.is_action_just_pressed("heal") and heal > 0:
 		heal_player()
 		$Heal.play()
@@ -263,3 +267,12 @@ func heal_player() -> void:
 
 func shake(strength: float) -> void:
 	shake_cam = strength
+
+func throw_knife() -> void:
+	has_knife = false
+	var knife = KNIFE.instantiate()
+	get_tree().current_scene.add_child(knife)
+	knife.global_position = global_position + Vector2(0, -8)
+	var dir = (get_global_mouse_position() - knife.global_position).normalized()
+	knife.rotation = dir.angle()
+	knife.throw(dir, knife_speed)

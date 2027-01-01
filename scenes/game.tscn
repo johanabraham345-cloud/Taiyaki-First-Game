@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://dv11q8g7ijqrp" path="res://scripts/enemy3cave.gd" id="35_gxtfn"]
 [ext_resource type="PackedScene" uid="uid://ckvvbj2pbl3cw" path="res://scenes/sign.tscn" id="36_02fa5"]
 [ext_resource type="Script" uid="uid://b873k6h36ln5o" path="res://scripts/enemy4cave.gd" id="36_twgab"]
+[ext_resource type="PackedScene" uid="uid://imuuxmnd36qj" path="res://scenes/knife_pickup.tscn" id="37_02fa5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("1_yqjtg")
@@ -639,7 +640,7 @@ position = Vector2(1400, -272)
 
 [node name="Power Up2" parent="." unique_id=91568995 node_paths=PackedStringArray("items") instance=ExtResource("12_dinhu")]
 position = Vector2(4230, -264)
-items = [NodePath("../GunPickup -2"), NodePath("../ammo_1_pickup"), NodePath("../ammo_2_pickup"), null, NodePath("../health_pickup"), NodePath("../armor_pickup"), null]
+items = [NodePath("../GunPickup -2"), NodePath("../ammo_1_pickup"), NodePath("../ammo_2_pickup"), NodePath("../knife_pickup"), NodePath("../health_pickup"), NodePath("../armor_pickup"), null]
 
 [node name="GunPickup -2" parent="." unique_id=1870454675 instance=ExtResource("15_ssvqc")]
 position = Vector2(4236, -280)
@@ -974,6 +975,9 @@ position = Vector2(2158, -598)
 [node name="sign" parent="." unique_id=290801512 instance=ExtResource("36_02fa5")]
 position = Vector2(4346, -327)
 message = "Look for the target keys"
+
+[node name="knife_pickup" parent="." unique_id=1027926190 instance=ExtResource("37_02fa5")]
+position = Vector2(4295, -321)
 
 [connection signal="body_entered" from="Cave Area" to="Cave Area" method="_on_body_entered"]
 [connection signal="body_exited" from="Cave Area" to="Cave Area" method="_on_body_exited"]
