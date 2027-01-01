@@ -4,33 +4,44 @@
 [ext_resource type="Script" uid="uid://w4y6d4qob10p" path="res://scripts/throwing_knives.gd" id="1_hbiqh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3mqq2"]
-bounce = 0.3
+bounce = 0.05
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojg66"]
-size = Vector2(119.99998, 20)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ojg66"]
+radius = 20.0
+height = 130.43
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hbiqh"]
-size = Vector2(126.99999, 26)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2yw50"]
+radius = 22.0
+height = 133.88
+
+[sub_resource type="Gradient" id="Gradient_md0e3"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.47058824)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hbiqh"]
+gradient = SubResource("Gradient_md0e3")
+use_hdr = true
+fill = 1
 
 [node name="Throwing knives" type="RigidBody2D" unique_id=215718109 groups=["bullets"]]
 collision_layer = 4
 collision_mask = 45
 physics_material_override = SubResource("PhysicsMaterial_3mqq2")
-gravity_scale = 0.5
-continuous_cd = 1
+continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_hbiqh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=697813107]
+light_mask = 5
 rotation = -3.1415927
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_83xoq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=433831172]
 position = Vector2(3.5762787e-07, 1.9073487e-07)
+rotation = 1.5707964
 scale = Vector2(0.1, 0.1)
-shape = SubResource("RectangleShape2D_ojg66")
+shape = SubResource("CapsuleShape2D_ojg66")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1681977612]
 collision_layer = 0
@@ -38,7 +49,15 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=460260581]
 position = Vector2(2.9802322e-08, -4.2351647e-22)
+rotation = 1.5707964
 scale = Vector2(0.1, 0.1)
-shape = SubResource("RectangleShape2D_hbiqh")
+shape = SubResource("CapsuleShape2D_2yw50")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1360912459]
+visible = false
+light_mask = 4
+visibility_layer = 4
+range_item_cull_mask = 4
+texture = SubResource("GradientTexture2D_hbiqh")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

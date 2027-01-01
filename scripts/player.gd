@@ -3,9 +3,12 @@ extends CharacterBody2D
 var shake_cam: float = 0.0
 @onready var timer: Timer = $Timer
 const SPEED = 130.0
+
 const KNIFE = preload("res://scenes/throwing_knives.tscn")
 var has_knife: bool = false
 @export var knife_speed: float = 400
+var knife_equipped: bool = false
+@onready var knifehold: Sprite2D = $AnimatedSprite2D/GunHolder/Knifehold
 var in_cart: bool = false
 const JUMP_VELOCITY = -300.0
 @onready var armor_bar: ProgressBar = $"CanvasLayer/Main Bar/Health_ammo/ArmorBar"
@@ -91,12 +94,13 @@ func _ready() -> void:
 	health_label.text = str(heal)
 	armor_label.text = str(armor)
 	armor_bar.max_value = armor_prot
-	
+	#%knife.hide()
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1
 	get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
+	update_knife_icon()
 	if shake_cam > 0:
 		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_cam
 		shake_cam = move_toward(shake_cam, 0, 30 * delta)
@@ -106,8 +110,15 @@ func _physics_process(delta: float) -> void:
 		toggle_gun(2, gun_scene_2)
 	if Input.is_action_just_pressed("gun_3") and gun_scene_3:
 		toggle_gun(3, gun_scene_3)
-	if Input.is_action_just_pressed("throw") and has_knife:
+	if Input.is_action_just_pressed("knife") and has_knife:
+		toggle_knife()
+		#%knife.show()
+	if Input.is_action_just_pressed("throw") and knife_equipped:
 		throw_knife()
+	if knife_equipped:
+		knifehold.look_at(get_global_mouse_position())
+		knifehold.rotation_degrees = wrap(knifehold.rotation_degrees, 0, 360) # same just like guns
+		knifehold.flip_v = knifehold.rotation_degrees > 90 and knifehold.rotation_degrees < 270
 	if Input.is_action_just_pressed("heal") and heal > 0:
 		heal_player()
 		$Heal.play()
@@ -166,6 +177,9 @@ func toggle_gun(n: int, scene: PackedScene) -> void:
 		
 func equip(weapon_scene: PackedScene, from_inventory: bool = false) -> void:
 	unequip()
+	knife_equipped = false
+	knifehold.hide()
+	#%knife.hide()
 	
 
 	current_gun = weapon_scene.instantiate()
@@ -269,6 +283,8 @@ func shake(strength: float) -> void:
 	shake_cam = strength
 
 func throw_knife() -> void:
+	knife_equipped = false
+	knifehold.hide()
 	has_knife = false
 	var knife = KNIFE.instantiate()
 	get_tree().current_scene.add_child(knife)
@@ -276,3 +292,26 @@ func throw_knife() -> void:
 	var dir = (get_global_mouse_position() - knife.global_position).normalized()
 	knife.rotation = dir.angle()
 	knife.throw(dir, knife_speed)
+
+
+func toggle_knife() -> void:
+	if knife_equipped:
+		knife_equipped = false
+		knifehold.hide()
+		#%knife.hide()
+	else:
+		unequip()
+		knife_equipped = true
+		knifehold.show()
+		#%knife.show()
+
+func update_knife_icon() -> void:
+	if not has_knife:
+		%knife.hide()
+	else:
+		%knife.show()
+		if knife_equipped:
+			%knife.modulate = Color(1, 1, 1, 1)
+		else:
+			%knife.modulate = Color(1, 1, 1, 0.4)
+		
